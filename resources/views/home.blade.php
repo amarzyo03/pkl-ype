@@ -4,6 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SI-PKL | SMK YPE Kroya</title>
+    <meta name="description" content="Sistem Informasi PKL SMK YPE Kroya untuk mengelola penempatan industri, jurnal harian, dan monitoring pelaksanaan PKL siswa.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:site_name" content="SI-PKL | SMK YPE Kroya">
+    <meta property="og:title" content="SI-PKL | SMK YPE Kroya">
+    <meta property="og:description" content="Sistem Informasi PKL SMK YPE Kroya untuk mengelola penempatan industri, jurnal harian, dan monitoring pelaksanaan PKL siswa.">
+    <meta property="og:url" content="{{ url('/') }}">
+    <meta property="og:image" content="{{ asset('assets/static/logo-pkl.png') }}">
+    <meta property="og:image:alt" content="Logo PKL SMK YPE Kroya">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SI-PKL | SMK YPE Kroya">
+    <meta name="twitter:description" content="Sistem Informasi PKL SMK YPE Kroya untuk mengelola penempatan industri, jurnal harian, dan monitoring pelaksanaan PKL siswa.">
+    <meta name="twitter:image" content="{{ asset('assets/static/logo-pkl.png') }}">
     
     <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
