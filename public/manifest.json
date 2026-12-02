@@ -1,0 +1,24 @@
+{
+    "name": "Sistem Informasi PKL SMK YPE Kroya",
+    "short_name": "SI-PKL",
+    "description": "Sistem Informasi PKL untuk mengelola penempatan industri, jurnal harian, dan monitoring pelaksanaan PKL siswa SMK YPE Kroya.",
+    "start_url": "./",
+    "scope": "./",
+    "display": "standalone",
+    "background_color": "#005A9C",
+    "theme_color": "#005A9C",
+    "icons": [
+        {
+            "src": "assets/static/pwa-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "assets/static/pwa-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ]
+}

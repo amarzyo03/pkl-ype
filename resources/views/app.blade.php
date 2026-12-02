@@ -5,6 +5,25 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>PKL · SMK YPE Kroya</title>
+    <meta name="description" content="Sistem Informasi PKL SMK YPE Kroya untuk mengelola penempatan industri, jurnal harian, dan monitoring pelaksanaan PKL siswa.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:site_name" content="SI-PKL | SMK YPE Kroya">
+    <meta property="og:title" content="SI-PKL | SMK YPE Kroya">
+    <meta property="og:description" content="Sistem Informasi PKL SMK YPE Kroya untuk mengelola penempatan industri, jurnal harian, dan monitoring pelaksanaan PKL siswa.">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:image" content="{{ asset('assets/static/logo-pkl.png') }}">
+    <meta property="og:image:alt" content="Logo PKL SMK YPE Kroya">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SI-PKL | SMK YPE Kroya">
+    <meta name="twitter:description" content="Sistem Informasi PKL SMK YPE Kroya untuk mengelola penempatan industri, jurnal harian, dan monitoring pelaksanaan PKL siswa.">
+    <meta name="twitter:image" content="{{ asset('assets/static/logo-pkl.png') }}">
+    <meta name="theme-color" content="#005A9C">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="SI-PKL">
+    <link rel="manifest" href="{{ asset('manifest.json') }}">
+    <link rel="apple-touch-icon" href="{{ asset('assets/static/pwa-192.png') }}">
+    <script defer src="{{ asset('assets/pwa.js') }}" data-service-worker="{{ asset('service-worker.js') }}"></script>
     <script>
         ! function() {
             try {

@@ -17,6 +17,12 @@
     <meta name="twitter:title" content="SI-PKL | SMK YPE Kroya">
     <meta name="twitter:description" content="Sistem Informasi PKL SMK YPE Kroya untuk mengelola penempatan industri, jurnal harian, dan monitoring pelaksanaan PKL siswa.">
     <meta name="twitter:image" content="{{ asset('assets/static/logo-pkl.png') }}">
+    <meta name="theme-color" content="#005A9C">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="SI-PKL">
+    <link rel="manifest" href="{{ asset('manifest.json') }}">
+    <link rel="apple-touch-icon" href="{{ asset('assets/static/pwa-192.png') }}">
+    <script defer src="{{ asset('assets/pwa.js') }}" data-service-worker="{{ asset('service-worker.js') }}"></script>
     
     <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
