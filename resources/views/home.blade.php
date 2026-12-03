@@ -1,21 +1,26 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SI-PKL | SMK YPE Kroya</title>
-    <meta name="description" content="Sistem Informasi PKL SMK YPE Kroya untuk mengelola penempatan industri, jurnal harian, dan monitoring pelaksanaan PKL siswa.">
+    <link rel="icon" type="image/png" href="{{ asset('assets/static/logo.png') }}">
+    <meta name="description"
+        content="Sistem Informasi PKL SMK YPE Kroya untuk mengelola penempatan industri, jurnal harian, dan monitoring pelaksanaan PKL siswa.">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="id_ID">
     <meta property="og:site_name" content="SI-PKL | SMK YPE Kroya">
     <meta property="og:title" content="SI-PKL | SMK YPE Kroya">
-    <meta property="og:description" content="Sistem Informasi PKL SMK YPE Kroya untuk mengelola penempatan industri, jurnal harian, dan monitoring pelaksanaan PKL siswa.">
+    <meta property="og:description"
+        content="Sistem Informasi PKL SMK YPE Kroya untuk mengelola penempatan industri, jurnal harian, dan monitoring pelaksanaan PKL siswa.">
     <meta property="og:url" content="{{ url('/') }}">
     <meta property="og:image" content="{{ asset('assets/static/logo-pkl.png') }}">
     <meta property="og:image:alt" content="Logo PKL SMK YPE Kroya">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="SI-PKL | SMK YPE Kroya">
-    <meta name="twitter:description" content="Sistem Informasi PKL SMK YPE Kroya untuk mengelola penempatan industri, jurnal harian, dan monitoring pelaksanaan PKL siswa.">
+    <meta name="twitter:description"
+        content="Sistem Informasi PKL SMK YPE Kroya untuk mengelola penempatan industri, jurnal harian, dan monitoring pelaksanaan PKL siswa.">
     <meta name="twitter:image" content="{{ asset('assets/static/logo-pkl.png') }}">
     <meta name="theme-color" content="#005A9C">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -23,15 +28,15 @@
     <link rel="manifest" href="{{ asset('manifest.json') }}">
     <link rel="apple-touch-icon" href="{{ asset('assets/static/pwa-192.png') }}">
     <script defer src="{{ asset('assets/pwa.js') }}" data-service-worker="{{ asset('service-worker.js') }}"></script>
-    
+
     <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
+
     <!-- Bootstrap 5.3 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    
+
     <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
 
@@ -164,17 +169,20 @@
         }
     </style>
 </head>
+
 <body>
 
     <!-- 1. NAVBAR BERSIH -->
     <nav class="navbar navbar-expand-md navbar-minimal fixed-top py-2">
         <div class="container">
-            <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="#home" style="color: var(--ocean-primary);">
+            <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="#home"
+                style="color: var(--ocean-primary);">
                 <span class="brand-icon"><i class="bi bi-mortarboard-fill"></i></span>
                 <span>SMK YPE Kroya</span>
             </a>
 
-            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Buka menu">
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Buka menu">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
@@ -202,7 +210,8 @@
                 </span>
                 <h1 class="fw-bold mb-3">Sistem Informasi Praktek Kerja Lapangan</h1>
                 <p class="lead opacity-90 mb-4 fs-6">
-                    Platform resmi pengelolaan administrasi penempatan industri, pengisian jurnal harian, serta monitoring pelaksanaan PKL siswa SMK YPE Kroya secara daring.
+                    Platform resmi pengelolaan administrasi penempatan industri, pengisian jurnal harian, serta
+                    monitoring pelaksanaan PKL siswa SMK YPE Kroya secara daring.
                 </p>
             </div>
         </div>
@@ -260,16 +269,19 @@
 
     <!-- Vanilla JavaScript Ringan -->
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
+        document.addEventListener('DOMContentLoaded', function() {
             const homeLink = document.querySelector('.nav-link-home');
             const navCollapse = document.getElementById('navMenu');
             const animatedItems = document.querySelectorAll('.fade-in-up');
 
             // 1. Smooth scroll ke atas untuk menu Home & tutup menu mobile otomatis
             if (homeLink) {
-                homeLink.addEventListener('click', function (e) {
+                homeLink.addEventListener('click', function(e) {
                     e.preventDefault();
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
                     homeLink.classList.add('active');
 
                     if (navCollapse && navCollapse.classList.contains('show')) {
@@ -288,4 +300,5 @@
         });
     </script>
 </body>
+
 </html>
