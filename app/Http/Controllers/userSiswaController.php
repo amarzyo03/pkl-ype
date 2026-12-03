@@ -269,7 +269,7 @@ class userSiswaController extends Controller
         $siswa_info = $this->siswa;
         $dudi = $this->pendaftaran;
         $absensi = absensiModel::query()
-            ->select(['id', 'tanggal', 'foto', 'lokasi', 'keterangan', 'status'])
+            ->select(['id', 'tanggal', 'foto', 'keterangan', 'status'])
             ->where('id_siswa', $siswa_info->id)
             ->orderByDesc('tanggal')
             ->orderByDesc('id')
@@ -281,16 +281,14 @@ class userSiswaController extends Controller
     public function addAbsensi()
     {
         $siswa = $this->siswa;
-        $lokasi = $this->pendaftaran?->dudi?->nama;
 
-        return view('userSiswa.absensi.add', compact('siswa', 'lokasi'));
+        return view('userSiswa.absensi.add', compact('siswa'));
     }
 
     public function saveAbsensi(Request $request)
     {
         $data = $request->validate($this->absensiRules(), $this->absensiMessages());
         $data['id_siswa'] = $this->siswa->id;
-        $data['lokasi'] = $data['lokasi'] ?? $this->pendaftaran?->dudi?->nama;
 
         if ($request->hasFile('foto')) {
             $data['foto'] = $this->storeAbsensiPhoto($request);
@@ -360,7 +358,6 @@ class userSiswaController extends Controller
                 },
             ],
             'status' => ['required', 'in:hadir,sakit,izin,alpa,libur'],
-            'lokasi' => ['nullable', 'string', 'max:255'],
             'keterangan' => ['nullable', 'string', 'max:255'],
             'foto' => ['nullable', 'image', 'mimes:jpg,jpeg,png', 'max:5120'],
         ];

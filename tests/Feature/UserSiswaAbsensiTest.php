@@ -7,8 +7,10 @@ use App\Models\kelasModel;
 use App\Models\pendaftaranModel;
 use App\Models\siswaModel;
 use App\Models\userModel;
+use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
 
 uses(RefreshDatabase::class);
@@ -52,16 +54,18 @@ it('allows a student to create, view, and update their attendance', function () 
     Storage::fake('task_attachments');
     [$siswa, $user] = createAuthenticatedAbsensiStudent('Siswa Absensi');
     $this->withSession(['auth_id' => $user->id, 'auth_role' => 'siswa']);
+    Schema::table('tb_absensi', function (Blueprint $table): void {
+        $table->dropColumn('lokasi');
+    });
 
     $this->get(route('userSiswa.absensi.add'))
         ->assertOk()
         ->assertSee('Siswa Absensi')
-        ->assertSee('value="PT DUDI"', false);
+        ->assertDontSee('name="lokasi"', false);
 
     $this->post(route('absensi.save'), [
         'tanggal' => '2026-10-28',
         'status' => 'hadir',
-        'lokasi' => 'Ruang praktik',
         'keterangan' => 'Tepat waktu',
         'foto' => UploadedFile::fake()->image('hadir.jpg'),
     ])->assertRedirect(route('userSiswa.absensi'))
@@ -74,17 +78,17 @@ it('allows a student to create, view, and update their attendance', function () 
 
     $this->get(route('userSiswa.absensi'))
         ->assertOk()
-        ->assertSee('Ruang praktik')
+        ->assertDontSee('Lokasi')
         ->assertSee(route('absensi.edit', $absensi->id), false);
 
     $this->get(route('absensi.edit', $absensi->id))
         ->assertOk()
-        ->assertSee('Absensi 28/10/2026');
+        ->assertSee('Absensi 28/10/2026')
+        ->assertDontSee('name="lokasi"', false);
 
     $this->put(route('absensi.update', $absensi->id), [
         'tanggal' => '2026-10-29',
         'status' => 'izin',
-        'lokasi' => 'Rumah',
         'keterangan' => 'Ada keperluan',
         'foto' => UploadedFile::fake()->image('izin.png'),
     ])->assertRedirect(route('userSiswa.absensi'))
@@ -92,7 +96,6 @@ it('allows a student to create, view, and update their attendance', function () 
 
     $absensi->refresh();
     expect($absensi->status)->toBe('izin')
-        ->and($absensi->lokasi)->toBe('Rumah')
         ->and($absensi->foto)->not->toBe($oldPhoto);
     Storage::disk('task_attachments')->assertMissing('assets/static/absensi/'.$oldPhoto);
     Storage::disk('task_attachments')->assertExists('assets/static/absensi/'.$absensi->foto);

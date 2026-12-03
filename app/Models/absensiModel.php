@@ -20,7 +20,6 @@ class absensiModel extends Model
         'tanggal',
         'status',
         'foto',
-        'lokasi',
         'keterangan',
     ];
 
