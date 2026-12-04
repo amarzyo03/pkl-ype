@@ -3,7 +3,6 @@
 namespace Database\Seeders;
 
 use App\Models\mapelModel;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class mapelSeeder extends Seeder
@@ -13,17 +12,45 @@ class mapelSeeder extends Seeder
      */
     public function run(): void
     {
-        mapelModel::insert([
-            // SKK
+        $mapel = [
+            [
+                'kode' => 'mtk',
+                'nama' => 'Matematika',
+                'jenis' => 'skk',
+            ],
+            [
+                'kode' => 'ank',
+                'nama' => 'Penjasorkes',
+                'jenis' => 'skk',
+            ],
+            [
+                'kode' => 'bj',
+                'nama' => 'Bahasa Jepang',
+                'jenis' => 'skk',
+            ],
+            [
+                'kode' => 'pnc',
+                'nama' => 'Pendidikan Pancasila',
+                'jenis' => 'skk',
+            ],
             [
                 'kode' => 'bing',
                 'nama' => 'Bahasa Inggris',
                 'jenis' => 'skk',
-
             ],
             [
                 'kode' => 'jwa',
                 'nama' => 'Bahasa Jawa',
+                'jenis' => 'skk',
+            ],
+            [
+                'kode' => 'paibp',
+                'nama' => 'Pend. Agama Islam & Budi Pekerti',
+                'jenis' => 'skk',
+            ],
+            [
+                'kode' => 'pakbp',
+                'nama' => 'Pend. Agama Kristen & Budi Pekerti',
                 'jenis' => 'skk',
             ],
             [
@@ -32,85 +59,37 @@ class mapelSeeder extends Seeder
                 'jenis' => 'skk',
             ],
             [
+                'kode' => 'kik',
+                'nama' => 'Kreativitas, Inovasi, dan Kewirausahaan',
+                'jenis' => 'skk',
+            ],
+            [
                 'kode' => 'bind',
                 'nama' => 'Bahasa Indonesia',
                 'jenis' => 'skk',
             ],
             [
-                'kode' => 'panc',
-                'nama' => 'Pendidikan Pancasila',
-                'jenis' => 'skk',
-            ],
-            [
-                'kode' => 'mtk',
-                'nama' => 'Matematika',
-                'jenis' => 'skk',
-            ],
-            [
-                'kode' => 'bjep',
-                'nama' => 'Bahasa Jepang',
-                'jenis' => 'skk',
-            ],
-            [
-                'kode' => 'paibp',
-                'nama' => 'Pendidikan Agama Islam dan budi Pekerti',
-                'jenis' => 'skk',
-            ],
-            [
-                'kode' => 'pjok',
-                'nama' => 'Pendidikan Jasmani, Olahraga dan Kesehatan',
-                'jenis' => 'skk',
-            ],
-            [
-                'kode' => 'kik',
-                'nama' => 'kreativitas dan Kewirausahaan',
-                'jenis' => 'skk',
-            ],
-            // AKT
-            [
-                'kode' => 'akk',
-                'nama' => 'Akuntasi Keuangan',
+                'kode' => 'ak',
+                'nama' => 'Akuntansi Keuangan',
                 'jenis' => 'produktif',
             ],
             [
-                'kode' => 'kak',
+                'kode' => 'ka',
                 'nama' => 'Komputer Akuntansi',
                 'jenis' => 'produktif',
             ],
             [
                 'kode' => 'apjdm',
-                'nama' => 'Administrasi PJDM',
+                'nama' => 'Akuntansi PJDM',
                 'jenis' => 'produktif',
             ],
             [
-                'kode' => 'ppj',
+                'kode' => 'pj',
                 'nama' => 'Perpajakan',
                 'jenis' => 'produktif',
             ],
-            // MPK
             [
-                'kode' => 'padu',
-                'nama' => 'Pengelolaan Administrasi Umum',
-                'jenis' => 'produktif',
-            ],
-            [
-                'kode' => 'tpk',
-                'nama' => 'Teknologi Perkantoran',
-                'jenis' => 'produktif',
-            ],
-            [
-                'kode' => 'pkr',
-                'nama' => 'Pengelolaan Kearsipan',
-                'jenis' => 'produktif',
-            ],
-            [
-                'kode' => 'ktk',
-                'nama' => 'Komunikasi tempat kerja',
-                'jenis' => 'produktif',
-            ],
-            // BSR
-            [
-                'kode' => 'kbs',
+                'kode' => 'kb',
                 'nama' => 'Komunikasi Bisnis',
                 'jenis' => 'produktif',
             ],
@@ -120,47 +99,65 @@ class mapelSeeder extends Seeder
                 'jenis' => 'produktif',
             ],
             [
-                'kode' => 'mrt',
+                'kode' => 'mkt',
                 'nama' => 'Marketing',
                 'jenis' => 'produktif',
             ],
             [
-                'kode' => 'vmc',
+                'kode' => 'vm',
                 'nama' => 'Visual Merchandising',
                 'jenis' => 'produktif',
             ],
             [
-                'kode' => 'csr',
+                'kode' => 'cs',
                 'nama' => 'Customer Service',
                 'jenis' => 'produktif',
             ],
-            // TKJ
+            [
+                'kode' => 'padm',
+                'nama' => 'Pengelolaan Adm. Umum',
+                'jenis' => 'produktif',
+            ],
+            [
+                'kode' => 'tp',
+                'nama' => 'Teknologi Perkantoran',
+                'jenis' => 'produktif',
+            ],
+            [
+                'kode' => 'pk',
+                'nama' => 'Pengelolaan Kearsipan',
+                'jenis' => 'produktif',
+            ],
+            [
+                'kode' => 'ktk',
+                'nama' => 'Komunikasi Di Tempat Kerja',
+                'jenis' => 'produktif',
+            ],
             [
                 'kode' => 'asj',
                 'nama' => 'Administrasi Sistem Jaringan',
                 'jenis' => 'produktif',
             ],
             [
-                'kode' => 'kjr',
+                'kode' => 'kj',
                 'nama' => 'Keamanan Jaringan',
                 'jenis' => 'produktif',
             ],
             [
                 'kode' => 'tjkn',
-                'nama' => 'Teknologi Jaringan Kabel dan Nirkabel',
+                'nama' => 'Teknologi Jaringan Kabel & Nirkabel',
                 'jenis' => 'produktif',
             ],
             [
                 'kode' => 'pkpj',
-                'nama' => 'Pemasangan dan konfigurasi Perangkat Jaringan',
+                'nama' => 'Pemasangan & Konfigurasi Perangkat Jaringan',
                 'jenis' => 'produktif',
             ],
             [
                 'kode' => 'ppj',
-                'nama' => 'Perencanaan dan Pengalamatan Jaringan',
+                'nama' => 'Perencanaan & Pengalamatan Jaringan',
                 'jenis' => 'produktif',
             ],
-            // TKR
             [
                 'kode' => 'sskr',
                 'nama' => 'Sistem Sasis Kendaraan Ringan',
@@ -169,13 +166,23 @@ class mapelSeeder extends Seeder
             [
                 'kode' => 'sekr',
                 'nama' => 'Sistem Engine Kendaraan Ringan',
-                'jenis' => 'produktif'
+                'jenis' => 'produktif',
             ],
             [
                 'kode' => 'skkr',
                 'nama' => 'Sistem Kelistrikan Kendaraan Ringan',
-                'jenis' => 'produktif'
-            ]
-        ]);
+                'jenis' => 'produktif',
+            ],
+        ];
+
+        foreach ($mapel as $data) {
+            mapelModel::updateOrCreate(
+                ['kode' => $data['kode']],
+                [
+                    'nama' => $data['nama'],
+                    'jenis' => $data['jenis'],
+                ]
+            );
+        }
     }
 }

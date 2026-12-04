@@ -2,9 +2,8 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
-use Illuminate\Database\Seeder;
 use App\Models\userModel;
+use Illuminate\Database\Seeder;
 
 class userGuruSeeder extends Seeder
 {
@@ -215,7 +214,7 @@ class userGuruSeeder extends Seeder
             [
                 'id' => '19',
                 'id_user' => 19,
-                'username' => 'faizal-amri',
+                'username' => 'aji-p-h',
                 'password' => bcrypt('password'),
                 'role' => 'guru',
                 'status' => 'active',
@@ -226,7 +225,7 @@ class userGuruSeeder extends Seeder
             [
                 'id' => '20',
                 'id_user' => 20,
-                'username' => 'riza-desi',
+                'username' => 'faizal-amri',
                 'password' => bcrypt('password'),
                 'role' => 'guru',
                 'status' => 'active',
@@ -237,7 +236,7 @@ class userGuruSeeder extends Seeder
             [
                 'id' => '21',
                 'id_user' => 21,
-                'username' => 'anton-hermawan',
+                'username' => 'riza-desi',
                 'password' => bcrypt('password'),
                 'role' => 'guru',
                 'status' => 'active',
@@ -248,7 +247,7 @@ class userGuruSeeder extends Seeder
             [
                 'id' => '22',
                 'id_user' => 22,
-                'username' => 'primery-chita',
+                'username' => 'anton-hermawan',
                 'password' => bcrypt('password'),
                 'role' => 'guru',
                 'status' => 'active',
@@ -259,7 +258,7 @@ class userGuruSeeder extends Seeder
             [
                 'id' => '23',
                 'id_user' => 23,
-                'username' => 'fidi-setiawan',
+                'username' => 'primery-chita',
                 'password' => bcrypt('password'),
                 'role' => 'guru',
                 'status' => 'active',
@@ -270,7 +269,7 @@ class userGuruSeeder extends Seeder
             [
                 'id' => '24',
                 'id_user' => 24,
-                'username' => 'karsih',
+                'username' => 'fidi-setiawan',
                 'password' => bcrypt('password'),
                 'role' => 'guru',
                 'status' => 'active',
@@ -281,9 +280,9 @@ class userGuruSeeder extends Seeder
             [
                 'id' => '25',
                 'id_user' => 25,
-                'username' => 'yazid-afifudin',
+                'username' => 'karsih',
                 'password' => bcrypt('password'),
-                'role' => 'admin',
+                'role' => 'guru',
                 'status' => 'active',
                 'created_at' => null,
                 'updated_at' => null,
@@ -292,7 +291,7 @@ class userGuruSeeder extends Seeder
             [
                 'id' => '26',
                 'id_user' => 26,
-                'username' => 'nugroho-brianto',
+                'username' => 'yazid-afifudin',
                 'password' => bcrypt('password'),
                 'role' => 'admin',
                 'status' => 'active',
@@ -303,7 +302,7 @@ class userGuruSeeder extends Seeder
             [
                 'id' => '27',
                 'id_user' => 27,
-                'username' => 'ayu-wiji-lestari',
+                'username' => 'nugroho-brianto',
                 'password' => bcrypt('password'),
                 'role' => 'admin',
                 'status' => 'active',
@@ -314,9 +313,9 @@ class userGuruSeeder extends Seeder
             [
                 'id' => '28',
                 'id_user' => 28,
-                'username' => 'miftakhurrohman',
+                'username' => 'ayu-wiji-lestari',
                 'password' => bcrypt('password'),
-                'role' => 'guru',
+                'role' => 'admin',
                 'status' => 'active',
                 'created_at' => null,
                 'updated_at' => null,
@@ -325,7 +324,7 @@ class userGuruSeeder extends Seeder
             [
                 'id' => '29',
                 'id_user' => 29,
-                'username' => 'hiri-joko-ottapa',
+                'username' => 'miftakhurrohman',
                 'password' => bcrypt('password'),
                 'role' => 'guru',
                 'status' => 'active',
@@ -336,7 +335,7 @@ class userGuruSeeder extends Seeder
             [
                 'id' => '30',
                 'id_user' => 30,
-                'username' => 'fuad-surakhman',
+                'username' => 'hiri-joko-ottapa',
                 'password' => bcrypt('password'),
                 'role' => 'guru',
                 'status' => 'active',
@@ -347,7 +346,7 @@ class userGuruSeeder extends Seeder
             [
                 'id' => '31',
                 'id_user' => 31,
-                'username' => 'aji-munandar',
+                'username' => 'fuad-surakhman',
                 'password' => bcrypt('password'),
                 'role' => 'guru',
                 'status' => 'active',
@@ -358,7 +357,7 @@ class userGuruSeeder extends Seeder
             [
                 'id' => '32',
                 'id_user' => 32,
-                'username' => 'ani-setianingsih',
+                'username' => 'aji-munandar',
                 'password' => bcrypt('password'),
                 'role' => 'guru',
                 'status' => 'active',
@@ -369,7 +368,7 @@ class userGuruSeeder extends Seeder
             [
                 'id' => '33',
                 'id_user' => 33,
-                'username' => 'refi-idha',
+                'username' => 'ani-setianingsih',
                 'password' => bcrypt('password'),
                 'role' => 'guru',
                 'status' => 'active',
@@ -380,7 +379,7 @@ class userGuruSeeder extends Seeder
             [
                 'id' => '34',
                 'id_user' => 34,
-                'username' => 'adis-marbatri',
+                'username' => 'refi-idha',
                 'password' => bcrypt('password'),
                 'role' => 'guru',
                 'status' => 'active',
@@ -391,7 +390,7 @@ class userGuruSeeder extends Seeder
             [
                 'id' => '35',
                 'id_user' => 35,
-                'username' => 'zainul-muttaqin',
+                'username' => 'adis-marbatri',
                 'password' => bcrypt('password'),
                 'role' => 'guru',
                 'status' => 'active',
@@ -402,7 +401,7 @@ class userGuruSeeder extends Seeder
             [
                 'id' => '36',
                 'id_user' => 36,
-                'username' => 'novita-setyanti',
+                'username' => 'zainul-muttaqin',
                 'password' => bcrypt('password'),
                 'role' => 'guru',
                 'status' => 'active',
@@ -413,7 +412,7 @@ class userGuruSeeder extends Seeder
             [
                 'id' => '37',
                 'id_user' => 37,
-                'username' => 'annisa-ika',
+                'username' => 'novita-setyanti',
                 'password' => bcrypt('password'),
                 'role' => 'guru',
                 'status' => 'active',
@@ -424,7 +423,7 @@ class userGuruSeeder extends Seeder
             [
                 'id' => '38',
                 'id_user' => 38,
-                'username' => 'tiffani-arum',
+                'username' => 'annisa-ika',
                 'password' => bcrypt('password'),
                 'role' => 'guru',
                 'status' => 'active',
@@ -612,6 +611,39 @@ class userGuruSeeder extends Seeder
                 'id' => '55',
                 'id_user' => 55,
                 'username' => 'syifa-labibah-parmawati',
+                'password' => bcrypt('password'),
+                'role' => 'guru',
+                'status' => 'active',
+                'created_at' => null,
+                'updated_at' => null,
+                'deleted_at' => null,
+            ],
+            [
+                'id' => '56',
+                'id_user' => 56,
+                'username' => 'suharni',
+                'password' => bcrypt('password'),
+                'role' => 'guru',
+                'status' => 'active',
+                'created_at' => null,
+                'updated_at' => null,
+                'deleted_at' => null,
+            ],
+            [
+                'id' => '57',
+                'id_user' => 57,
+                'username' => 'ngadiman',
+                'password' => bcrypt('password'),
+                'role' => 'guru',
+                'status' => 'active',
+                'created_at' => null,
+                'updated_at' => null,
+                'deleted_at' => null,
+            ],
+            [
+                'id' => '58',
+                'id_user' => 58,
+                'username' => 'tejamurti-p',
                 'password' => bcrypt('password'),
                 'role' => 'guru',
                 'status' => 'active',
