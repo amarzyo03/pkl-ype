@@ -49,7 +49,7 @@ return [
 
         'task_attachments' => [
             'driver' => 'local',
-            'root' => public_path(),
+            'root' => base_path('../public_html/app-pkl'),
             'url' => rtrim(env('APP_URL', 'http://localhost'), '/'),
             'visibility' => 'public',
             'throw' => false,
