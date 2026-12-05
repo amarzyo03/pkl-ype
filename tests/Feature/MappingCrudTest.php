@@ -5,6 +5,11 @@ use App\Models\guruModel;
 use App\Models\jurusanModel;
 use App\Models\kelasModel;
 use App\Models\mapelModel;
+use Database\Seeders\guruMapelKelasSeeder;
+use Database\Seeders\guruSeeder;
+use Database\Seeders\jurusanSeeder;
+use Database\Seeders\kelasSeeder;
+use Database\Seeders\mapelSeeder;
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
@@ -114,6 +119,28 @@ it('validates required master records and rejects a duplicate mapping', function
         ->post(route('mapping.store'), $payload)
         ->assertRedirect(route('mapping.create'))
         ->assertSessionHasErrors('id_guru');
+});
+
+it('seeds and displays mappings without an assigned mapel or kelas', function () {
+    $this->seed([
+        jurusanSeeder::class,
+        kelasSeeder::class,
+        guruSeeder::class,
+        mapelSeeder::class,
+        guruMapelKelasSeeder::class,
+    ]);
+
+    $this->assertDatabaseHas('tr_guru_mapel_kelas', [
+        'id' => 1,
+        'id_guru' => 2,
+        'id_mapel' => 0,
+        'id_kelas' => 0,
+    ]);
+
+    $this->get(route('mapping.index'))
+        ->assertOk()
+        ->assertSee('martiti roniasih, s.pd')
+        ->assertSee('Belum ditentukan');
 });
 
 it('enforces the unique mapping combination in the database', function () {

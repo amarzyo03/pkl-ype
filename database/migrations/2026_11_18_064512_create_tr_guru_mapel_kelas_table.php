@@ -13,9 +13,9 @@ return new class extends Migration
     {
         Schema::create('tr_guru_mapel_kelas', function (Blueprint $table) {
             $table->id();
-            $table->integer('id_guru');
-            $table->integer('id_mapel');
-            $table->integer('id_kelas');
+            $table->integer('id_guru')->unsigned();
+            $table->integer('id_mapel')->unsigned();
+            $table->integer('id_kelas')->unsigned();
             $table->timestamps();
             $table->softDeletes();
         });

@@ -257,6 +257,15 @@ class guruMapelKelasSeeder extends Seeder
                 'deleted_at' => null,
             ],
             [
+                'id' => 28,
+                'id_guru' => 8,
+                'id_mapel' => 2,
+                'id_kelas' => 16,
+                'created_at' => null,
+                'updated_at' => null,
+                'deleted_at' => null,
+            ],
+            [
                 'id' => 29,
                 'id_guru' => 9,
                 'id_mapel' => 25,
@@ -1842,12 +1851,6 @@ class guruMapelKelasSeeder extends Seeder
             ],
         ];
 
-        $validMappings = array_values(array_filter(
-            $data,
-            static fn(array $mapping): bool => (int) $mapping['id_mapel'] > 0
-                && (int) $mapping['id_kelas'] > 0,
-        ));
-
-        guruMapelKelasModel::insert($validMappings);
+        guruMapelKelasModel::insert($data);
     }
 }

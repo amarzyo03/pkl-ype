@@ -26,6 +26,7 @@ class DatabaseSeeder extends Seeder
             guruMapelKelasSeeder::class,
             userGuruSeeder::class,
             userSiswaSeeder::class,
+            pendaftaranSeeder::class,
         ]);
     }
 }

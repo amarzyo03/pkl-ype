@@ -82,8 +82,8 @@
                             <tr class="data-row">
                                 <td>{{ $mappings->firstItem() + $loop->index }}</td>
                                 <td>{{ $mapping->guru?->nama ?? 'Guru tidak ditemukan' }}</td>
-                                <td>{{ $mapping->mapel?->nama ?? 'Mata pelajaran tidak ditemukan' }}</td>
-                                <td>{{ $mapping->kelas?->nama ?? 'Kelas tidak ditemukan' }}</td>
+                                <td>{{ (int) $mapping->id_mapel === 0 ? 'Belum ditentukan' : ($mapping->mapel?->nama ?? 'Mata pelajaran tidak ditemukan') }}</td>
+                                <td>{{ (int) $mapping->id_kelas === 0 ? 'Belum ditentukan' : ($mapping->kelas?->nama ?? 'Kelas tidak ditemukan') }}</td>
                                 <td>
                                     <div class="data-cell-actions">
                                         <a href="{{ route('mapping.edit', $mapping->id) }}" class="btn--icon"
