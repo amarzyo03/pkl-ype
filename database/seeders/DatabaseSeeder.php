@@ -23,6 +23,7 @@ class DatabaseSeeder extends Seeder
             mapelSeeder::class,
             siswaSeeder::class,
             dudiSeeder::class,
+            guruMapelKelasSeeder::class,
             userGuruSeeder::class,
             userSiswaSeeder::class,
         ]);

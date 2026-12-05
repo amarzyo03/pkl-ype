@@ -214,7 +214,7 @@ class userGuruSeeder extends Seeder
             [
                 'id' => '19',
                 'id_user' => 19,
-                'username' => 'aji-p-h',
+                'username' => 'faizal-amri',
                 'password' => bcrypt('password'),
                 'role' => 'guru',
                 'status' => 'active',
@@ -225,7 +225,7 @@ class userGuruSeeder extends Seeder
             [
                 'id' => '20',
                 'id_user' => 20,
-                'username' => 'faizal-amri',
+                'username' => 'aji-p-h',
                 'password' => bcrypt('password'),
                 'role' => 'guru',
                 'status' => 'active',
@@ -233,6 +233,7 @@ class userGuruSeeder extends Seeder
                 'updated_at' => null,
                 'deleted_at' => null,
             ],
+
             [
                 'id' => '21',
                 'id_user' => 21,
