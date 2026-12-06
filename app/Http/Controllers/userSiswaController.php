@@ -186,7 +186,7 @@ class userSiswaController extends Controller
     {
         $tugas = $this->availableTasksForStudent()->findOrFail($id);
         $request->validate([
-            'file' => 'required|file|mimes:pdf|max:1024',
+            'file' => 'required|file|mimes:pdf,jpg,jpeg|max:1024',
         ]);
 
         $siswa = $this->siswa->id;
@@ -194,7 +194,7 @@ class userSiswaController extends Controller
         $siswa_kelas = $this->siswa->kelas->nama;
         $tanggal = now()->toDateString();
         $file = $request->file('file');
-        $nama_file = $siswa_nama.'_'.$siswa_kelas.'_'.$tanggal.'_'.$tugas->judul.'.'.strtolower($file->getClientOriginalExtension());
+        $nama_file = $siswa_nama . '_' . $siswa_kelas . '_' . $tanggal . '_' . $tugas->judul . '.' . strtolower($file->getClientOriginalExtension());
         $path = Storage::disk('task_attachments')->putFileAs(
             'assets/static/tugas-pengumpulan',
             $file,
@@ -238,7 +238,7 @@ class userSiswaController extends Controller
 
         $nama_file = $tugas_status->file;
         if ($nama_file !== null) {
-            $path = 'assets/static/tugas-pengumpulan/'.basename($nama_file);
+            $path = 'assets/static/tugas-pengumpulan/' . basename($nama_file);
             if (! Storage::disk('task_attachments')->delete($path)) {
                 throw new RuntimeException('File tugas gagal dihapus saat pengerjaan dibatalkan.');
             }
@@ -328,7 +328,7 @@ class userSiswaController extends Controller
 
         if (
             isset($data['foto']) && $oldPhoto !== null
-            && ! Storage::disk('task_attachments')->delete('assets/static/absensi/'.basename($oldPhoto))
+            && ! Storage::disk('task_attachments')->delete('assets/static/absensi/' . basename($oldPhoto))
         ) {
             throw new RuntimeException('Foto absensi lama gagal dihapus.');
         }
@@ -373,7 +373,7 @@ class userSiswaController extends Controller
     private function storeAbsensiPhoto(Request $request): string
     {
         $file = $request->file('foto');
-        $filename = $this->siswa->id.'_'.now()->format('YmdHis').'_'.Str::random(8).'.'.$file->extension();
+        $filename = $this->siswa->id . '_' . now()->format('YmdHis') . '_' . Str::random(8) . '.' . $file->extension();
         $path = Storage::disk('task_attachments')->putFileAs('assets/static/absensi', $file, $filename);
 
         if ($path === false) {
