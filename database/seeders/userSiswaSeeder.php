@@ -3846,7 +3846,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '448',
                 'id_user' => 448,
-                'username' => 'riska-oktafiana-4868',
+                'username' => 'riska-oktafiana',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -3857,7 +3857,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '449',
                 'id_user' => 449,
-                'username' => 'sakila-cahya',
+                'username' => 'sakila-cahya-putri',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -3868,7 +3868,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '450',
                 'id_user' => 450,
-                'username' => 'sherly-enjelina',
+                'username' => 'sherly-enjelina-putri',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -3879,7 +3879,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '451',
                 'id_user' => 451,
-                'username' => 'sheysa-putri-7854',
+                'username' => 'sheysa-putri',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -3890,7 +3890,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '452',
                 'id_user' => 452,
-                'username' => 'sifa-salsabila-2044',
+                'username' => 'sifa-alfina-amelia-merdeka',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -3901,7 +3901,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '453',
                 'id_user' => 453,
-                'username' => 'sri-sulistianingsih-1575',
+                'username' => 'sifa-salsabila',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -3912,7 +3912,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '454',
                 'id_user' => 454,
-                'username' => 'riska-oktafiana',
+                'username' => 'sri-sulistianingsih',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -3923,7 +3923,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '455',
                 'id_user' => 455,
-                'username' => 'sakila-cahya-putri',
+                'username' => 'agung-setiawan',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -3934,7 +3934,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '456',
                 'id_user' => 456,
-                'username' => 'sherly-enjelina-putri',
+                'username' => 'ahmad-aszril-saefudin',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -3945,7 +3945,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '457',
                 'id_user' => 457,
-                'username' => 'sheysa-putri',
+                'username' => 'ahmad-irfansyah',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -3956,7 +3956,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '458',
                 'id_user' => 458,
-                'username' => 'sifa-alfina-amelia-merdeka',
+                'username' => 'ahmad-zaenul-rafli',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -3967,7 +3967,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '459',
                 'id_user' => 459,
-                'username' => 'sifa-salsabila',
+                'username' => 'alfianzah',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -3978,7 +3978,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '460',
                 'id_user' => 460,
-                'username' => 'sri-sulistianingsih',
+                'username' => 'alief-hidayat',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -3989,7 +3989,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '461',
                 'id_user' => 461,
-                'username' => 'agung-setiawan',
+                'username' => 'arkaan-rizqi-riyadi',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4000,7 +4000,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '462',
                 'id_user' => 462,
-                'username' => 'ahmad-aszril-saefudin',
+                'username' => 'arreyandi-artono',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4011,7 +4011,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '463',
                 'id_user' => 463,
-                'username' => 'ahmad-irfansyah',
+                'username' => 'dava-rifqi-mubarok',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4022,7 +4022,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '464',
                 'id_user' => 464,
-                'username' => 'ahmad-zaenul-rafli',
+                'username' => 'derly-tri-kurniawan',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4033,7 +4033,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '465',
                 'id_user' => 465,
-                'username' => 'alfianzah',
+                'username' => 'devin-alfaro-agustian-pratama',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4044,7 +4044,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '466',
                 'id_user' => 466,
-                'username' => 'alief-hidayat',
+                'username' => 'dika-vainanda-pratama',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4055,7 +4055,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '467',
                 'id_user' => 467,
-                'username' => 'arkaan-rizqi-riyadi',
+                'username' => 'egy-chandra-wardana',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4066,7 +4066,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '468',
                 'id_user' => 468,
-                'username' => 'arreyandi-artono',
+                'username' => 'fathur-rohman-mustaqim',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4077,7 +4077,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '469',
                 'id_user' => 469,
-                'username' => 'dava-rifqi-mubarok',
+                'username' => 'febrian-dwi-haryanto',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4088,7 +4088,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '470',
                 'id_user' => 470,
-                'username' => 'derly-tri-kurniawan',
+                'username' => 'firmansyah',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4099,7 +4099,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '471',
                 'id_user' => 471,
-                'username' => 'devin-alfaro-agustian-pratama',
+                'username' => 'fito-destyan-putra',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4110,7 +4110,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '472',
                 'id_user' => 472,
-                'username' => 'dika-vainanda-pratama',
+                'username' => 'frenda-delfiano-ananza',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4121,7 +4121,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '473',
                 'id_user' => 473,
-                'username' => 'egy-chandra-wardana',
+                'username' => 'ikhsan-saputra-jemin',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4132,7 +4132,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '474',
                 'id_user' => 474,
-                'username' => 'fathur-rohman-mustaqim',
+                'username' => 'isnan-nuh-alamsyah',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4143,7 +4143,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '475',
                 'id_user' => 475,
-                'username' => 'febrian-dwi-haryanto',
+                'username' => 'itmam-nova-kurniawan',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4154,7 +4154,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '476',
                 'id_user' => 476,
-                'username' => 'firmansyah',
+                'username' => 'kurnia-dika-putra-pratama',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4165,7 +4165,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '477',
                 'id_user' => 477,
-                'username' => 'fito-destyan-putra',
+                'username' => 'malindo-saputra',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4176,7 +4176,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '478',
                 'id_user' => 478,
-                'username' => 'frenda-delfiano-ananza',
+                'username' => 'muhammad-ainul-adzkiya',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4187,7 +4187,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '479',
                 'id_user' => 479,
-                'username' => 'ikhsan-saputra-jemin',
+                'username' => 'muhammad-fathur-roziq',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4198,7 +4198,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '480',
                 'id_user' => 480,
-                'username' => 'isnan-nuh-alamsyah',
+                'username' => 'muhazdibul-as\'ad',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4209,7 +4209,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '481',
                 'id_user' => 481,
-                'username' => 'itmam-nova-kurniawan',
+                'username' => 'naufal-raditya-putra',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4220,7 +4220,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '482',
                 'id_user' => 482,
-                'username' => 'kurnia-dika-putra-pratama',
+                'username' => 'naufal-zaki-azzauhari',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4231,7 +4231,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '483',
                 'id_user' => 483,
-                'username' => 'malindo-saputra',
+                'username' => 'nova-rianto-ardiansyah-putra',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4242,7 +4242,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '484',
                 'id_user' => 484,
-                'username' => 'muhammad-ainul-adzkiya',
+                'username' => 'nur-rahmat-hidayat',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4253,7 +4253,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '485',
                 'id_user' => 485,
-                'username' => 'muhammad-fathur-roziq',
+                'username' => 'qhoerul-anuar',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4264,7 +4264,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '486',
                 'id_user' => 486,
-                'username' => 'muhazdibul-as\'ad',
+                'username' => 'raditya-pramansyah-albar',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4275,7 +4275,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '487',
                 'id_user' => 487,
-                'username' => 'naufal-raditya-putra',
+                'username' => 'rahman-istiadi',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4286,7 +4286,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '488',
                 'id_user' => 488,
-                'username' => 'naufal-zaki-azzauhari',
+                'username' => 'rasya-ardianzah-pratama',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4297,7 +4297,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '489',
                 'id_user' => 489,
-                'username' => 'nova-rianto-ardiansyah-putra',
+                'username' => 'rayhan-oktaviansyah',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4308,7 +4308,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '490',
                 'id_user' => 490,
-                'username' => 'nur-rahmat-hidayat',
+                'username' => 'riflian-cahya-pratama',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4319,7 +4319,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '491',
                 'id_user' => 491,
-                'username' => 'qhoerul-anuar',
+                'username' => 'rizky-aprilianto',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4330,7 +4330,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '492',
                 'id_user' => 492,
-                'username' => 'raditya-pramansyah-albar',
+                'username' => 'sujiroh-rizki-al-hidayah',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4341,7 +4341,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '493',
                 'id_user' => 493,
-                'username' => 'rahman-istiadi',
+                'username' => 'tafazul-wafiq-qobila',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4352,7 +4352,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '494',
                 'id_user' => 494,
-                'username' => 'rasya-ardianzah-pratama',
+                'username' => 'wahyu-ridho-rochman',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4363,7 +4363,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '495',
                 'id_user' => 495,
-                'username' => 'rayhan-oktaviansyah',
+                'username' => 'zacky-rahman',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4374,7 +4374,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '496',
                 'id_user' => 496,
-                'username' => 'riflian-cahya-pratama',
+                'username' => 'zaki-musyaffa',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4385,7 +4385,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '497',
                 'id_user' => 497,
-                'username' => 'rizky-aprilianto',
+                'username' => 'zuhruf-taufiq-zubair',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4396,7 +4396,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '498',
                 'id_user' => 498,
-                'username' => 'sujiroh-rizki-al-hidayah',
+                'username' => 'aditya-candra-winata',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4407,7 +4407,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '499',
                 'id_user' => 499,
-                'username' => 'tafazul-wafiq-qobila',
+                'username' => 'aditya-galih-frandika',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4418,7 +4418,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '500',
                 'id_user' => 500,
-                'username' => 'wahyu-ridho-rochman',
+                'username' => 'afdani',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4429,7 +4429,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '501',
                 'id_user' => 501,
-                'username' => 'zacky-rahman',
+                'username' => 'afgan-dhiya-ulhaq',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4440,7 +4440,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '502',
                 'id_user' => 502,
-                'username' => 'zaki-musyaffa',
+                'username' => 'afriansyah-alba-maulana',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4451,7 +4451,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '503',
                 'id_user' => 503,
-                'username' => 'zuhruf-taufiq-zubair',
+                'username' => 'ahmad-fatan-fathoni',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4462,7 +4462,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '504',
                 'id_user' => 504,
-                'username' => 'aditya-candra-winata',
+                'username' => 'alif-zaqi-maulana',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4473,7 +4473,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '505',
                 'id_user' => 505,
-                'username' => 'aditya-galih-frandika',
+                'username' => 'andika-maulana',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4484,7 +4484,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '506',
                 'id_user' => 506,
-                'username' => 'afdani',
+                'username' => 'arin-setia-fanu',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4495,7 +4495,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '507',
                 'id_user' => 507,
-                'username' => 'afgan-dhiya-ulhaq',
+                'username' => 'dika-fardian-saputra',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4506,7 +4506,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '508',
                 'id_user' => 508,
-                'username' => 'afriansyah-alba-maulana',
+                'username' => 'duwi-parmono',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4517,7 +4517,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '509',
                 'id_user' => 509,
-                'username' => 'ahmad-fatan-fathoni',
+                'username' => 'dwi-apriyanto',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4528,7 +4528,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '510',
                 'id_user' => 510,
-                'username' => 'alif-zaqi-maulana',
+                'username' => 'fahri-aditiya',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4539,7 +4539,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '511',
                 'id_user' => 511,
-                'username' => 'andika-maulana',
+                'username' => 'farel-fahrezi',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4550,7 +4550,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '512',
                 'id_user' => 512,
-                'username' => 'arin-setia-fanu',
+                'username' => 'farid-ragil-prayogi',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4561,7 +4561,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '513',
                 'id_user' => 513,
-                'username' => 'dika-fardian-saputra',
+                'username' => 'fikri-ardiansyah',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4572,7 +4572,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '514',
                 'id_user' => 514,
-                'username' => 'duwi-parmono',
+                'username' => 'galang-tyas-pratama',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4583,7 +4583,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '515',
                 'id_user' => 515,
-                'username' => 'dwi-apriyanto',
+                'username' => 'ihsan-fadhil-nurfaris',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4594,7 +4594,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '516',
                 'id_user' => 516,
-                'username' => 'fahri-aditiya',
+                'username' => 'khoerul-umam-wahid',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4605,7 +4605,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '517',
                 'id_user' => 517,
-                'username' => 'farel-fahrezi',
+                'username' => 'lukman-saputra',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4616,7 +4616,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '518',
                 'id_user' => 518,
-                'username' => 'farid-ragil-prayogi',
+                'username' => 'mohamad-imam-mahfud',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4627,7 +4627,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '519',
                 'id_user' => 519,
-                'username' => 'fikri-ardiansyah',
+                'username' => 'mohammad-zaky-arnino-pratama',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4638,7 +4638,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '520',
                 'id_user' => 520,
-                'username' => 'galang-tyas-pratama',
+                'username' => 'mu\'ad-abdul-khakim',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4649,7 +4649,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '521',
                 'id_user' => 521,
-                'username' => 'ihsan-fadhil-nurfaris',
+                'username' => 'muhamad-fadhil-fathurrohman',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4660,7 +4660,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '522',
                 'id_user' => 522,
-                'username' => 'khoerul-umam-wahid',
+                'username' => 'muhamad-rizki-saputra',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4671,7 +4671,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '523',
                 'id_user' => 523,
-                'username' => 'lukman-saputra',
+                'username' => 'muhammad-faizal-hanafi',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4682,7 +4682,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '524',
                 'id_user' => 524,
-                'username' => 'mohamad-imam-mahfud',
+                'username' => 'muhammad-ilham-mubarok',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4693,7 +4693,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '525',
                 'id_user' => 525,
-                'username' => 'mohammad-zaky-arnino-pratama',
+                'username' => 'rafa-junianto',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4704,7 +4704,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '526',
                 'id_user' => 526,
-                'username' => 'mu\'ad-abdul-khakim',
+                'username' => 'raffa-deux-arya-julianto',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4715,7 +4715,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '527',
                 'id_user' => 527,
-                'username' => 'muhamad-fadhil-fathurrohman',
+                'username' => 'rahva-catur-raditia',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4726,7 +4726,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '528',
                 'id_user' => 528,
-                'username' => 'muhamad-rizki-saputra',
+                'username' => 'raihan-dias-subekti',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4737,7 +4737,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '529',
                 'id_user' => 529,
-                'username' => 'muhammad-faizal-hanafi',
+                'username' => 'rayhan-dwi-permana',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4748,7 +4748,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '530',
                 'id_user' => 530,
-                'username' => 'muhammad-ilham-mubarok',
+                'username' => 'revan-ardiansah',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4759,7 +4759,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '531',
                 'id_user' => 531,
-                'username' => 'rafa-junianto',
+                'username' => 'revano-putra-arditya',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4770,7 +4770,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '532',
                 'id_user' => 532,
-                'username' => 'raffa-deux-arya-julianto',
+                'username' => 'reza-anggita',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4781,7 +4781,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '533',
                 'id_user' => 533,
-                'username' => 'rahva-catur-raditia',
+                'username' => 'rizqi-arga-effendy',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4792,7 +4792,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '534',
                 'id_user' => 534,
-                'username' => 'raihan-dias-subekti',
+                'username' => 'setyo-abdurrahman-zaki',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4803,7 +4803,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '535',
                 'id_user' => 535,
-                'username' => 'rayhan-dwi-permana',
+                'username' => 'shofyan-rizqi-setiawan',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4814,7 +4814,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '536',
                 'id_user' => 536,
-                'username' => 'revan-ardiansah',
+                'username' => 'sukur-ardiyansah',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4825,7 +4825,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '537',
                 'id_user' => 537,
-                'username' => 'revano-putra-arditya',
+                'username' => 'syahrul-taufik-ilhami',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4836,7 +4836,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '538',
                 'id_user' => 538,
-                'username' => 'reza-anggita',
+                'username' => 'vranks-boys',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4847,7 +4847,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '539',
                 'id_user' => 539,
-                'username' => 'rizqi-arga-effendy',
+                'username' => 'wahyu-dwi-andika',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4858,7 +4858,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '540',
                 'id_user' => 540,
-                'username' => 'setyo-abdurrahman-zaki',
+                'username' => 'yuda-bachtiar',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4869,7 +4869,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '541',
                 'id_user' => 541,
-                'username' => 'shofyan-rizqi-setiawan',
+                'username' => 'zaynal-arif',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4880,7 +4880,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '542',
                 'id_user' => 542,
-                'username' => 'sukur-ardiyansah',
+                'username' => 'abdan-hamida',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4891,7 +4891,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '543',
                 'id_user' => 543,
-                'username' => 'syahrul-taufik-ilhami',
+                'username' => 'adil-fathur-rahman',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4902,7 +4902,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '544',
                 'id_user' => 544,
-                'username' => 'vranks-boys',
+                'username' => 'aditia-khoirul',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4913,7 +4913,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '545',
                 'id_user' => 545,
-                'username' => 'wahyu-dwi-andika',
+                'username' => 'aditya-rifki',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4924,7 +4924,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '546',
                 'id_user' => 546,
-                'username' => 'yuda-bachtiar',
+                'username' => 'adrian-alvanza',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4935,7 +4935,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '547',
                 'id_user' => 547,
-                'username' => 'zaynal-arif',
+                'username' => 'ahmad-aditia-pratama',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4946,7 +4946,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '548',
                 'id_user' => 548,
-                'username' => 'abdan-hamida',
+                'username' => 'ahmad-forsa-julian-pratama',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4957,7 +4957,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '549',
                 'id_user' => 549,
-                'username' => 'adil-fathur-rahman',
+                'username' => 'ahmad-rifki-shofiyurrohman',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4968,7 +4968,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '550',
                 'id_user' => 550,
-                'username' => 'aditia-khoirul',
+                'username' => 'ajang-kumara-deva',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4979,7 +4979,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '551',
                 'id_user' => 551,
-                'username' => 'aditya-rifki',
+                'username' => 'alfatah-robiul-sae',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -4990,7 +4990,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '552',
                 'id_user' => 552,
-                'username' => 'adrian-alvanza',
+                'username' => 'alvian-rahmat-junianto',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5001,7 +5001,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '553',
                 'id_user' => 553,
-                'username' => 'ahmad-aditia-pratama',
+                'username' => 'alvin-fauzan-pratama',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5012,7 +5012,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '554',
                 'id_user' => 554,
-                'username' => 'ahmad-forsa-julian-pratama',
+                'username' => 'angga-fajar-agustian',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5023,7 +5023,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '555',
                 'id_user' => 555,
-                'username' => 'ahmad-rifki-shofiyurrohman',
+                'username' => 'arghanda-baharadi-cahyono',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5034,7 +5034,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '556',
                 'id_user' => 556,
-                'username' => 'ajang-kumara-deva',
+                'username' => 'azriel-nabhaan-al-fakhri',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5045,7 +5045,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '557',
                 'id_user' => 557,
-                'username' => 'alfatah-robiul-sae',
+                'username' => 'christiano-antonius',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5056,7 +5056,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '558',
                 'id_user' => 558,
-                'username' => 'alvian-rahmat-junianto',
+                'username' => 'davit-pangestu',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5067,7 +5067,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '559',
                 'id_user' => 559,
-                'username' => 'alvin-fauzan-pratama',
+                'username' => 'erlangga-azril-fajar-pamungkas',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5078,7 +5078,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '560',
                 'id_user' => 560,
-                'username' => 'angga-fajar-agustian',
+                'username' => 'faiq-ilham-baehaqi',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5089,7 +5089,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '561',
                 'id_user' => 561,
-                'username' => 'arghanda-baharadi-cahyono',
+                'username' => 'faizal-adi-saputra',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5100,7 +5100,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '562',
                 'id_user' => 562,
-                'username' => 'azriel-nabhaan-al-fakhri',
+                'username' => 'fauzi-saputra',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5111,7 +5111,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '563',
                 'id_user' => 563,
-                'username' => 'christiano-antonius',
+                'username' => 'galeh-prayogi',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5122,7 +5122,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '564',
                 'id_user' => 564,
-                'username' => 'davit-pangestu',
+                'username' => 'habibah-syaiu-rohmah',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5133,7 +5133,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '565',
                 'id_user' => 565,
-                'username' => 'erlangga-azril-fajar-pamungkas',
+                'username' => 'hanafi-al-zikri',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5144,7 +5144,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '566',
                 'id_user' => 566,
-                'username' => 'faiq-ilham-baehaqi',
+                'username' => 'hardi-septiyono',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5155,7 +5155,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '567',
                 'id_user' => 567,
-                'username' => 'faizal-adi-saputra',
+                'username' => 'hasan-maulana',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5166,7 +5166,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '568',
                 'id_user' => 568,
-                'username' => 'fauzi-saputra',
+                'username' => 'iqbal-ferdiansyah',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5177,7 +5177,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '569',
                 'id_user' => 569,
-                'username' => 'galeh-prayogi',
+                'username' => 'lucija-shira-az-anas',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5188,7 +5188,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '570',
                 'id_user' => 570,
-                'username' => 'habibah-syaiu-rohmah',
+                'username' => 'moh.-irfa-darojat',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5199,7 +5199,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '571',
                 'id_user' => 571,
-                'username' => 'hanafi-al-zikri',
+                'username' => 'mohamad-irsya-faturizki',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5210,7 +5210,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '572',
                 'id_user' => 572,
-                'username' => 'hardi-septiyono',
+                'username' => 'muhamad-lukman-dava-azhari',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5221,7 +5221,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '573',
                 'id_user' => 573,
-                'username' => 'hasan-maulana',
+                'username' => 'muhammad-sarifudin',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5232,7 +5232,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '574',
                 'id_user' => 574,
-                'username' => 'iqbal-ferdiansyah',
+                'username' => 'ray-friday-alfiansyah',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5243,7 +5243,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '575',
                 'id_user' => 575,
-                'username' => 'lucija-shira-az-anas',
+                'username' => 'refina-azzahra',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5254,7 +5254,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '576',
                 'id_user' => 576,
-                'username' => 'moh.-irfa-darojat',
+                'username' => 'refindo-nur-rohman',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5265,7 +5265,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '577',
                 'id_user' => 577,
-                'username' => 'mohamad-irsya-faturizki',
+                'username' => 'rendi-nurrohim',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5276,7 +5276,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '578',
                 'id_user' => 578,
-                'username' => 'muhamad-lukman-dava-azhari',
+                'username' => 'restu-aji-rama-dhani',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5287,7 +5287,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '579',
                 'id_user' => 579,
-                'username' => 'muhammad-sarifudin',
+                'username' => 'revan-dwi-santoso',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5298,7 +5298,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '580',
                 'id_user' => 580,
-                'username' => 'ray-friday-alfiansyah',
+                'username' => 'reylen-saputra',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5309,7 +5309,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '581',
                 'id_user' => 581,
-                'username' => 'refina-azzahra',
+                'username' => 'rifai-abdul-salim',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5320,7 +5320,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '582',
                 'id_user' => 582,
-                'username' => 'refindo-nur-rohman',
+                'username' => 'riski-febriyanto',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5331,7 +5331,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '583',
                 'id_user' => 583,
-                'username' => 'rendi-nurrohim',
+                'username' => 'rizky-maulana',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5342,7 +5342,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '584',
                 'id_user' => 584,
-                'username' => 'restu-aji-rama-dhani',
+                'username' => 'safika-qurrotu-aini',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5353,7 +5353,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '585',
                 'id_user' => 585,
-                'username' => 'revan-dwi-santoso',
+                'username' => 'wiranto-galuh-saputra',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5364,7 +5364,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '586',
                 'id_user' => 586,
-                'username' => 'reylen-saputra',
+                'username' => 'ade-zulkarnaen',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5375,7 +5375,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '587',
                 'id_user' => 587,
-                'username' => 'rifai-abdul-salim',
+                'username' => 'ahmad-agustian-saputra',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5386,7 +5386,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '588',
                 'id_user' => 588,
-                'username' => 'riski-febriyanto',
+                'username' => 'akmal-saeful-fahri',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5397,7 +5397,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '589',
                 'id_user' => 589,
-                'username' => 'rizky-maulana',
+                'username' => 'alfansyah-muttaqin',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5408,7 +5408,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '590',
                 'id_user' => 590,
-                'username' => 'safika-qurrotu-aini',
+                'username' => 'annas-firmansyah',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5419,7 +5419,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '591',
                 'id_user' => 591,
-                'username' => 'wiranto-galuh-saputra',
+                'username' => 'aziz-nur-fauzi',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5430,7 +5430,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '592',
                 'id_user' => 592,
-                'username' => 'ade-zulkarnaen',
+                'username' => 'bayu-saputra',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5441,7 +5441,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '593',
                 'id_user' => 593,
-                'username' => 'ahmad-agustian-saputra',
+                'username' => 'bayu-zidan-alrasid',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5452,7 +5452,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '594',
                 'id_user' => 594,
-                'username' => 'akmal-saeful-fahri',
+                'username' => 'bintang-faizal',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5463,7 +5463,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '595',
                 'id_user' => 595,
-                'username' => 'alfansyah-muttaqin',
+                'username' => 'dani-irfansyah',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5474,7 +5474,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '596',
                 'id_user' => 596,
-                'username' => 'annas-firmansyah',
+                'username' => 'dani-yudstira',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5485,7 +5485,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '597',
                 'id_user' => 597,
-                'username' => 'aziz-nur-fauzi',
+                'username' => 'dany-muarif',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5496,7 +5496,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '598',
                 'id_user' => 598,
-                'username' => 'bayu-saputra',
+                'username' => 'eko-aji-saputra',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5507,7 +5507,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '599',
                 'id_user' => 599,
-                'username' => 'bayu-zidan-alrasid',
+                'username' => 'erneus-firdaus',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5518,7 +5518,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '600',
                 'id_user' => 600,
-                'username' => 'bintang-faizal',
+                'username' => 'fachri-maulana',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5529,7 +5529,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '601',
                 'id_user' => 601,
-                'username' => 'dani-irfansyah',
+                'username' => 'fadhli-syahrul-hidayat',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5540,7 +5540,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '602',
                 'id_user' => 602,
-                'username' => 'dani-yudstira',
+                'username' => 'faizal-febrianto',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5551,7 +5551,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '603',
                 'id_user' => 603,
-                'username' => 'dany-muarif',
+                'username' => 'farel-tri-subekti',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5562,7 +5562,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '604',
                 'id_user' => 604,
-                'username' => 'eko-aji-saputra',
+                'username' => 'farhan-aditya',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5573,7 +5573,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '605',
                 'id_user' => 605,
-                'username' => 'erneus-firdaus',
+                'username' => 'fendi-ardhian-pratama',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5584,7 +5584,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '606',
                 'id_user' => 606,
-                'username' => 'fachri-maulana',
+                'username' => 'fikri-ardianzah',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5595,7 +5595,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '607',
                 'id_user' => 607,
-                'username' => 'fadhli-syahrul-hidayat',
+                'username' => 'firman-ardiansyah',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5606,7 +5606,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '608',
                 'id_user' => 608,
-                'username' => 'faizal-febrianto',
+                'username' => 'giga-pranata',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5617,7 +5617,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '609',
                 'id_user' => 609,
-                'username' => 'farel-tri-subekti',
+                'username' => 'gilang-eka-rhamadhan',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5628,7 +5628,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '610',
                 'id_user' => 610,
-                'username' => 'farhan-aditya',
+                'username' => 'ilham-maulana',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5639,7 +5639,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '611',
                 'id_user' => 611,
-                'username' => 'fendi-ardhian-pratama',
+                'username' => 'ilham-subkhan-romadhon',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5650,7 +5650,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '612',
                 'id_user' => 612,
-                'username' => 'fikri-ardianzah',
+                'username' => 'imron-zakariya',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5661,7 +5661,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '613',
                 'id_user' => 613,
-                'username' => 'firman-ardiansyah',
+                'username' => 'jerry-anwar-cannavaro',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5672,7 +5672,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '614',
                 'id_user' => 614,
-                'username' => 'giga-pranata',
+                'username' => 'keanu-bakhtoom-khalim',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5683,7 +5683,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '615',
                 'id_user' => 615,
-                'username' => 'gilang-eka-rhamadhan',
+                'username' => 'keyfan-refaldi',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5694,7 +5694,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '616',
                 'id_user' => 616,
-                'username' => 'ilham-maulana',
+                'username' => 'krisna-akbar-maolana',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5705,7 +5705,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '617',
                 'id_user' => 617,
-                'username' => 'ilham-subkhan-romadhon',
+                'username' => 'miftakhul-ulum-al-huda',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5716,7 +5716,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '618',
                 'id_user' => 618,
-                'username' => 'imron-zakariya',
+                'username' => 'muhamad-nabil',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5727,7 +5727,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '619',
                 'id_user' => 619,
-                'username' => 'jerry-anwar-cannavaro',
+                'username' => 'muhammad-naufal',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5738,7 +5738,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '620',
                 'id_user' => 620,
-                'username' => 'keanu-bakhtoom-khalim',
+                'username' => 'naufal-danish-assidiq',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5749,7 +5749,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '621',
                 'id_user' => 621,
-                'username' => 'keyfan-refaldi',
+                'username' => 'pradika-puji-satria',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5760,7 +5760,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '622',
                 'id_user' => 622,
-                'username' => 'krisna-akbar-maolana',
+                'username' => 'putra-adlu-ramadhan',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5771,7 +5771,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '623',
                 'id_user' => 623,
-                'username' => 'miftakhul-ulum-al-huda',
+                'username' => 'rafi-kurniawan',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5782,7 +5782,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '624',
                 'id_user' => 624,
-                'username' => 'muhamad-nabil',
+                'username' => 'ricie-arkim-sah',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5793,7 +5793,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '625',
                 'id_user' => 625,
-                'username' => 'muhammad-naufal',
+                'username' => 'ridho-hambali-sabillah',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5804,7 +5804,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '626',
                 'id_user' => 626,
-                'username' => 'naufal-danish-assidiq',
+                'username' => 'rizal-sugiarto',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5815,7 +5815,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '627',
                 'id_user' => 627,
-                'username' => 'pradika-puji-satria',
+                'username' => 'rizqi-budi-prasetiyo',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5826,7 +5826,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '628',
                 'id_user' => 628,
-                'username' => 'putra-adlu-ramadhan',
+                'username' => 'rudi-setiawan',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5837,7 +5837,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '629',
                 'id_user' => 629,
-                'username' => 'rafi-kurniawan',
+                'username' => 'taufik-hidayat',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5848,7 +5848,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '630',
                 'id_user' => 630,
-                'username' => 'ricie-arkim-sah',
+                'username' => 'victor-pradana',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5859,7 +5859,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '631',
                 'id_user' => 631,
-                'username' => 'ridho-hambali-sabillah',
+                'username' => 'adrian-pratama',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5870,7 +5870,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '632',
                 'id_user' => 632,
-                'username' => 'rizal-sugiarto',
+                'username' => 'agus-nurcahyono',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5881,7 +5881,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '633',
                 'id_user' => 633,
-                'username' => 'rizqi-budi-prasetiyo',
+                'username' => 'ahmad-sofian',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5892,7 +5892,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '634',
                 'id_user' => 634,
-                'username' => 'rudi-setiawan',
+                'username' => 'akhmal-riziq-maulana',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5903,7 +5903,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '635',
                 'id_user' => 635,
-                'username' => 'taufik-hidayat',
+                'username' => 'alfin-adhitiyanto',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5914,7 +5914,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '636',
                 'id_user' => 636,
-                'username' => 'victor-pradana',
+                'username' => 'alvino-aditya-putra',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5925,7 +5925,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '637',
                 'id_user' => 637,
-                'username' => 'adrian-pratama',
+                'username' => 'andre-firmansyah',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5936,7 +5936,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '638',
                 'id_user' => 638,
-                'username' => 'agus-nurcahyono',
+                'username' => 'apri-andi-saputra',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5947,7 +5947,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '639',
                 'id_user' => 639,
-                'username' => 'ahmad-sofian',
+                'username' => 'arifin-surya-pratama',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5958,7 +5958,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '640',
                 'id_user' => 640,
-                'username' => 'akhmal-riziq-maulana',
+                'username' => 'arinyansya',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5969,7 +5969,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '641',
                 'id_user' => 641,
-                'username' => 'alfin-adhitiyanto',
+                'username' => 'arya-apriliyanto',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5980,7 +5980,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '642',
                 'id_user' => 642,
-                'username' => 'alvino-aditya-putra',
+                'username' => 'daniel-andika-wardana',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -5991,7 +5991,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '643',
                 'id_user' => 643,
-                'username' => 'andre-firmansyah',
+                'username' => 'dwi-rizky-ramadhani',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6002,7 +6002,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '644',
                 'id_user' => 644,
-                'username' => 'apri-andi-saputra',
+                'username' => 'egy-maulana',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6013,7 +6013,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '645',
                 'id_user' => 645,
-                'username' => 'arifin-surya-pratama',
+                'username' => 'erfyan-syach-ramadhani',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6024,7 +6024,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '646',
                 'id_user' => 646,
-                'username' => 'arinyansya',
+                'username' => 'fajar-febrianto',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6035,7 +6035,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '647',
                 'id_user' => 647,
-                'username' => 'arya-apriliyanto',
+                'username' => 'fardan-apriansyah',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6046,7 +6046,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '648',
                 'id_user' => 648,
-                'username' => 'daniel-andika-wardana',
+                'username' => 'farhan-alam-syah',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6057,7 +6057,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '649',
                 'id_user' => 649,
-                'username' => 'dwi-rizky-ramadhani',
+                'username' => 'fauzan-arifin-ilham',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6068,7 +6068,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '650',
                 'id_user' => 650,
-                'username' => 'egy-maulana',
+                'username' => 'fauzan-siswo-riyadi',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6079,7 +6079,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '651',
                 'id_user' => 651,
-                'username' => 'erfyan-syach-ramadhani',
+                'username' => 'gilang-fernanda',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6090,7 +6090,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '652',
                 'id_user' => 652,
-                'username' => 'fajar-febrianto',
+                'username' => 'ilham-rasya-pratama',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6101,7 +6101,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '653',
                 'id_user' => 653,
-                'username' => 'fardan-apriansyah',
+                'username' => 'indra-kusuma',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6112,7 +6112,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '654',
                 'id_user' => 654,
-                'username' => 'farhan-alam-syah',
+                'username' => 'kaka-mahendra',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6123,7 +6123,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '655',
                 'id_user' => 655,
-                'username' => 'fauzan-arifin-ilham',
+                'username' => 'kevin-edi-pratama',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6134,7 +6134,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '656',
                 'id_user' => 656,
-                'username' => 'fauzan-siswo-riyadi',
+                'username' => 'kevin-eka-saputra',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6145,7 +6145,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '657',
                 'id_user' => 657,
-                'username' => 'gilang-fernanda',
+                'username' => 'kevin-setiawan',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6156,7 +6156,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '658',
                 'id_user' => 658,
-                'username' => 'ilham-rasya-pratama',
+                'username' => 'khaerudin-galih-sunyoto',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6167,7 +6167,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '659',
                 'id_user' => 659,
-                'username' => 'indra-kusuma',
+                'username' => 'marvel-aditya-saputra',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6178,7 +6178,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '660',
                 'id_user' => 660,
-                'username' => 'kaka-mahendra',
+                'username' => 'mohamad-risky-nurmaulidin',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6189,7 +6189,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '661',
                 'id_user' => 661,
-                'username' => 'kevin-edi-pratama',
+                'username' => 'muhamad-isni-faizal',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6200,7 +6200,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '662',
                 'id_user' => 662,
-                'username' => 'kevin-eka-saputra',
+                'username' => 'naju-miliartoro',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6211,7 +6211,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '663',
                 'id_user' => 663,
-                'username' => 'kevin-setiawan',
+                'username' => 'pramudika-bayu-firmandaza',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6222,7 +6222,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '664',
                 'id_user' => 664,
-                'username' => 'khaerudin-galih-sunyoto',
+                'username' => 'ramadani-putra-astono',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6233,7 +6233,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '665',
                 'id_user' => 665,
-                'username' => 'marvel-aditya-saputra',
+                'username' => 'ridho-mukti-pamuji',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6244,7 +6244,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '666',
                 'id_user' => 666,
-                'username' => 'mohamad-risky-nurmaulidin',
+                'username' => 'rifqi-aditya-rizqullah',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6255,7 +6255,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '667',
                 'id_user' => 667,
-                'username' => 'muhamad-isni-faizal',
+                'username' => 'rizky-indriantoro',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6266,7 +6266,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '668',
                 'id_user' => 668,
-                'username' => 'naju-miliartoro',
+                'username' => 'satria-agung-pratama',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6277,7 +6277,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '669',
                 'id_user' => 669,
-                'username' => 'pramudika-bayu-firmandaza',
+                'username' => 'seto-idi-pangestu',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6288,7 +6288,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '670',
                 'id_user' => 670,
-                'username' => 'ramadani-putra-astono',
+                'username' => 'syarif-andhika-pratama',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6299,7 +6299,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '671',
                 'id_user' => 671,
-                'username' => 'ridho-mukti-pamuji',
+                'username' => 'tegar-andreansyah',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6310,7 +6310,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '672',
                 'id_user' => 672,
-                'username' => 'rifqi-aditya-rizqullah',
+                'username' => 'wahyu-nur-febrian',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6321,7 +6321,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '673',
                 'id_user' => 673,
-                'username' => 'rizky-indriantoro',
+                'username' => 'wildan-faza-khozana',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6332,7 +6332,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '674',
                 'id_user' => 674,
-                'username' => 'satria-agung-pratama',
+                'username' => 'zakiyy-nuur-rahmaan',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6343,7 +6343,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '675',
                 'id_user' => 675,
-                'username' => 'seto-idi-pangestu',
+                'username' => 'adit-ardiyansyah',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6354,7 +6354,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '676',
                 'id_user' => 676,
-                'username' => 'syarif-andhika-pratama',
+                'username' => 'adrian-harry-firmansyah',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6365,7 +6365,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '677',
                 'id_user' => 677,
-                'username' => 'tegar-andreansyah',
+                'username' => 'agus-setiawan',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6376,7 +6376,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '678',
                 'id_user' => 678,
-                'username' => 'wahyu-nur-febrian',
+                'username' => 'ahmad-zikri-maulana',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6387,7 +6387,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '679',
                 'id_user' => 679,
-                'username' => 'wildan-faza-khozana',
+                'username' => 'al-atha-mugi-prasetyo',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6398,7 +6398,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '680',
                 'id_user' => 680,
-                'username' => 'zakiyy-nuur-rahmaan',
+                'username' => 'alwi-zainur-rohman',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6409,7 +6409,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '681',
                 'id_user' => 681,
-                'username' => 'adit-ardiyansyah',
+                'username' => 'ananda-oktavian',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6420,7 +6420,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '682',
                 'id_user' => 682,
-                'username' => 'adrian-harry-firmansyah',
+                'username' => 'andika-dwi-jayanto',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6431,7 +6431,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '683',
                 'id_user' => 683,
-                'username' => 'agus-setiawan',
+                'username' => 'arda-zakaria-riski',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6442,7 +6442,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '684',
                 'id_user' => 684,
-                'username' => 'ahmad-zikri-maulana',
+                'username' => 'avian-evan-rifano',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6453,7 +6453,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '685',
                 'id_user' => 685,
-                'username' => 'al-atha-mugi-prasetyo',
+                'username' => 'azril-yoga-pramudita',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6464,7 +6464,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '686',
                 'id_user' => 686,
-                'username' => 'alwi-zainur-rohman',
+                'username' => 'bagas-saputra',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6475,7 +6475,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '687',
                 'id_user' => 687,
-                'username' => 'ananda-oktavian',
+                'username' => 'bekti-adi-kurniawan',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6486,7 +6486,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '688',
                 'id_user' => 688,
-                'username' => 'andika-dwi-jayanto',
+                'username' => 'deni-faizal-sufian',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6497,7 +6497,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '689',
                 'id_user' => 689,
-                'username' => 'arda-zakaria-riski',
+                'username' => 'danu-andon-arwangga-hasan',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6508,7 +6508,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '690',
                 'id_user' => 690,
-                'username' => 'avian-evan-rifano',
+                'username' => 'fadil-surya-pratama',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6519,7 +6519,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '691',
                 'id_user' => 691,
-                'username' => 'azril-yoga-pramudita',
+                'username' => 'favian-junior-pratama',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6530,7 +6530,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '692',
                 'id_user' => 692,
-                'username' => 'bagas-saputra',
+                'username' => 'fendi-ardianto',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6541,7 +6541,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '693',
                 'id_user' => 693,
-                'username' => 'bekti-adi-kurniawan',
+                'username' => 'firman-aldi-setiawan',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6552,7 +6552,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '694',
                 'id_user' => 694,
-                'username' => 'deni-faizal-sufian',
+                'username' => 'giyan-tri-toso',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6563,7 +6563,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '695',
                 'id_user' => 695,
-                'username' => 'danu-andon-arwangga-hasan',
+                'username' => 'haikal-aditia-firmansyah',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6574,7 +6574,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '696',
                 'id_user' => 696,
-                'username' => 'fadil-surya-pratama',
+                'username' => 'hanif-dwi-susanto',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6585,7 +6585,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '697',
                 'id_user' => 697,
-                'username' => 'favian-junior-pratama',
+                'username' => 'hasta-arya-gutama',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6596,7 +6596,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '698',
                 'id_user' => 698,
-                'username' => 'fendi-ardianto',
+                'username' => 'ibnu-nawawi',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6607,7 +6607,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '699',
                 'id_user' => 699,
-                'username' => 'firman-aldi-setiawan',
+                'username' => 'ilham-zihril-ramadhan',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6618,7 +6618,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '700',
                 'id_user' => 700,
-                'username' => 'giyan-tri-toso',
+                'username' => 'indra-kurniawan',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6629,7 +6629,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '701',
                 'id_user' => 701,
-                'username' => 'haikal-aditia-firmansyah',
+                'username' => 'indra-lukmanul-hakim',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6640,7 +6640,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '702',
                 'id_user' => 702,
-                'username' => 'hanif-dwi-susanto',
+                'username' => 'kurnia-tria-nugroho',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6651,7 +6651,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '703',
                 'id_user' => 703,
-                'username' => 'hasta-arya-gutama',
+                'username' => 'maryono-fauzi',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6662,7 +6662,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '704',
                 'id_user' => 704,
-                'username' => 'ibnu-nawawi',
+                'username' => 'muhamad-al-fathul-muinudin',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6673,7 +6673,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '705',
                 'id_user' => 705,
-                'username' => 'ilham-zihril-ramadhan',
+                'username' => 'muhammad-fatchun-ni\'am',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6684,7 +6684,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '706',
                 'id_user' => 706,
-                'username' => 'indra-kurniawan',
+                'username' => 'muhamad-nasikh-ulwan',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6695,7 +6695,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '707',
                 'id_user' => 707,
-                'username' => 'indra-lukmanul-hakim',
+                'username' => 'muhammad-abdul-salman-alfarizi',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6706,7 +6706,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '708',
                 'id_user' => 708,
-                'username' => 'kurnia-tria-nugroho',
+                'username' => 'muhammad-eka-fatkhul-khoir',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6717,7 +6717,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '709',
                 'id_user' => 709,
-                'username' => 'maryono-fauzi',
+                'username' => 'muiz-musahali-saputra',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6728,7 +6728,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '710',
                 'id_user' => 710,
-                'username' => 'muhamad-al-fathul-muinudin',
+                'username' => 'prastiono',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6739,7 +6739,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '711',
                 'id_user' => 711,
-                'username' => 'muhammad-fatchun-ni\'am',
+                'username' => 'rendy-nurrochman-subeqti',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6750,7 +6750,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '712',
                 'id_user' => 712,
-                'username' => 'muhamad-nasikh-ulwan',
+                'username' => 'reza-dianandika',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6761,7 +6761,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '713',
                 'id_user' => 713,
-                'username' => 'muhammad-abdul-salman-alfarizi',
+                'username' => 'rifki-dwi-aldiansyah',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6772,7 +6772,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '714',
                 'id_user' => 714,
-                'username' => 'muhammad-eka-fatkhul-khoir',
+                'username' => 'riski-ardianto',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6783,7 +6783,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '715',
                 'id_user' => 715,
-                'username' => 'muiz-musahali-saputra',
+                'username' => 'subhan-ahmad-nur-fatoni',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6794,7 +6794,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '716',
                 'id_user' => 716,
-                'username' => 'prastiono',
+                'username' => 'wiliam-marselo',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6805,7 +6805,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '717',
                 'id_user' => 717,
-                'username' => 'rendy-nurrochman-subeqti',
+                'username' => 'yongky-saputra',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6816,7 +6816,7 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '718',
                 'id_user' => 718,
-                'username' => 'reza-dianandika',
+                'username' => 'zaki-ramadan',
                 'password' => $password,
                 'role' => 'siswa',
                 'status' => 'active',
@@ -6827,72 +6827,6 @@ class userSiswaSeeder extends Seeder
             [
                 'id' => '719',
                 'id_user' => 719,
-                'username' => 'rifki-dwi-aldiansyah',
-                'password' => $password,
-                'role' => 'siswa',
-                'status' => 'active',
-                'created_at' => null,
-                'updated_at' => null,
-                'deleted_at' => null,
-            ],
-            [
-                'id' => '720',
-                'id_user' => 720,
-                'username' => 'riski-ardianto',
-                'password' => $password,
-                'role' => 'siswa',
-                'status' => 'active',
-                'created_at' => null,
-                'updated_at' => null,
-                'deleted_at' => null,
-            ],
-            [
-                'id' => '721',
-                'id_user' => 721,
-                'username' => 'subhan-ahmad-nur-fatoni',
-                'password' => $password,
-                'role' => 'siswa',
-                'status' => 'active',
-                'created_at' => null,
-                'updated_at' => null,
-                'deleted_at' => null,
-            ],
-            [
-                'id' => '722',
-                'id_user' => 722,
-                'username' => 'wiliam-marselo',
-                'password' => $password,
-                'role' => 'siswa',
-                'status' => 'active',
-                'created_at' => null,
-                'updated_at' => null,
-                'deleted_at' => null,
-            ],
-            [
-                'id' => '723',
-                'id_user' => 723,
-                'username' => 'yongky-saputra',
-                'password' => $password,
-                'role' => 'siswa',
-                'status' => 'active',
-                'created_at' => null,
-                'updated_at' => null,
-                'deleted_at' => null,
-            ],
-            [
-                'id' => '724',
-                'id_user' => 724,
-                'username' => 'zaki-ramadan',
-                'password' => $password,
-                'role' => 'siswa',
-                'status' => 'active',
-                'created_at' => null,
-                'updated_at' => null,
-                'deleted_at' => null,
-            ],
-            [
-                'id' => '725',
-                'id_user' => 725,
                 'username' => 'zulfa-priandita',
                 'password' => $password,
                 'role' => 'siswa',
