@@ -3,12 +3,21 @@
         <thead>
             <tr>
                 <th style="width:32px">#</th>
-                <th>Tanggal Absensi</th>
-                <th>Nama Siswa</th>
-                <th>Kelas</th>
-                <th>DUDI</th>
-                <th>Foto</th>
-                <th>Status</th>
+                @foreach (['tanggal' => 'Tanggal Absensi', 'nama' => 'Nama Siswa', 'kelas' => 'Kelas', 'dudi' => 'DUDI', 'foto' => 'Foto', 'status' => 'Status'] as $column => $label)
+                    <th @if ($column !== 'foto') aria-sort="{{ $sort === $column ? ($direction === 'asc' ? 'ascending' : 'descending') : 'none' }}" @endif>
+                        @if ($column === 'foto')
+                            {{ $label }}
+                        @else
+                            <button class="btn btn--small absensi-sort" type="button" data-sort="{{ $column }}"
+                                data-sort-label="{{ $label }}" aria-pressed="{{ $sort === $column ? 'true' : 'false' }}">
+                                {{ $label }}
+                                <span class="absensi-sort-indicator" aria-hidden="true">
+                                    {{ $sort === $column ? ($direction === 'asc' ? '↑' : '↓') : '↕' }}
+                                </span>
+                            </button>
+                        @endif
+                    </th>
+                @endforeach
             </tr>
         </thead>
         <tbody>
@@ -44,7 +53,9 @@
             @empty
                 <tr>
                     <td colspan="7" class="text-center text-muted">
-                        @if ($tanggal)
+                        @if ($search !== '')
+                            Tidak ada data absensi yang cocok dengan pencarian.
+                        @elseif ($tanggal)
                             Tidak ada data absensi pada
                             {{ \Illuminate\Support\Carbon::parse($tanggal)->format('d/m/Y') }}.
                         @else
@@ -66,8 +77,13 @@
             @else
                 dari semua tanggal
             @endif
+            @if ($search !== '')
+                · hasil pencarian "{{ $search }}"
+            @endif
         @else
-            @if ($tanggal)
+            @if ($search !== '')
+                Tidak ada absensi yang cocok dengan pencarian
+            @elseif ($tanggal)
                 Tidak ada absensi pada tanggal ini
             @else
                 Tidak ada data absensi

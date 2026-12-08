@@ -1,8 +1,6 @@
 @forelse ($siswas as $siswa)
     <tr class="data-row">
         <td>{{ $loop->iteration }}</td>
-        <td>{{ $siswa->nis }}</td>
-        <td>{{ $siswa->nisn }}</td>
         <td>{{ $siswa->nama }}</td>
         <td>{{ $siswa->kelas?->nama ?? '-' }}</td>
         <td>

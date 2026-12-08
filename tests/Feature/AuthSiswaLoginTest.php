@@ -12,6 +12,19 @@ class AuthSiswaLoginTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_login_page_has_light_and_dark_theme_radio_options(): void
+    {
+        $this->get(route('auth'))
+            ->assertOk()
+            ->assertSee('name="auth-theme" value="light"', false)
+            ->assertSee('name="auth-theme" value="dark"', false)
+            ->assertSee(asset('assets/static/background.jpg'), false)
+            ->assertSee(asset('assets/static/logo-ype.png'), false)
+            ->assertSee('.auth-main::before')
+            ->assertSee('Mode Terang')
+            ->assertSee('Mode Gelap');
+    }
+
     public function test_siswa_can_login_and_open_the_student_dashboard(): void
     {
         siswaModel::query()->create([

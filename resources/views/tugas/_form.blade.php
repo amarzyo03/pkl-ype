@@ -11,6 +11,45 @@
                 margin-top: 0.5rem;
             }
 
+            .attachment-preview {
+                align-items: center;
+                background: var(--bg-muted);
+                border: 1px solid var(--border);
+                border-radius: 8px;
+                display: inline-flex;
+                gap: 0.75rem;
+                margin-top: 0.75rem;
+                padding: 0.75rem;
+                text-decoration: none;
+            }
+
+            .attachment-preview[hidden],
+            .attachment-preview-image[hidden],
+            .attachment-preview-pdf[hidden] {
+                display: none;
+            }
+
+            .attachment-preview-field[hidden] {
+                display: none;
+            }
+
+            .attachment-preview-image {
+                border: 1px solid var(--border);
+                border-radius: 8px;
+                display: block;
+                max-height: 320px;
+                max-width: 100%;
+                object-fit: contain;
+            }
+
+            .attachment-preview-pdf {
+                border: 1px solid var(--border);
+                border-radius: 8px;
+                height: 420px;
+                margin-top: 0.75rem;
+                width: 100%;
+            }
+
             .attachment-progress {
                 background: var(--bg-muted);
                 border-radius: 999px;
@@ -178,12 +217,39 @@
                         <small role="alert">{{ $message }}</small>
                     @enderror
                 </div>
-                <div class="field" style="grid-column: 1 / -1">
+                <div class="field">
                     <label class="field-label" for="deskripsi">Deskripsi <span class="req">*</span></label>
-                    <textarea id="deskripsi" class="input" name="deskripsi" rows="8" required>{{ old('deskripsi', $tugas->deskripsi ?? '') }}</textarea>
-                    @error('deskripsi')
-                        <small role="alert">{{ $message }}</small>
-                    @enderror
+                    <textarea id="deskripsi" class="input" name="deskripsi" rows="8" required></textarea>
+                </div>
+                <div id="attachmentPreviewField" class="field attachment-preview-field" hidden
+                    style="grid-column: 1 / -1">
+                    <span class="field-label">File yang dikirim</span>
+                        <a id="attachmentPreview" class="task-attachment-link attachment-preview" hidden
+                            href=""
+                            download="" aria-label="Download lampiran tugas">
+                            <span class="task-attachment-file-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="24" height="24" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M6 2.75h8l4 4v14.5H6a2 2 0 0 1-2-2V4.75a2 2 0 0 1 2-2Z"
+                                        stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+                                    <path d="M14 2.75v4h4M7.5 15h9M7.5 18h6" stroke="currentColor" stroke-width="1.7"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </span>
+                            <span class="task-attachment-info">
+                                <span id="attachmentPreviewName" class="task-attachment-name"></span>
+                                <span class="task-attachment-type">File lampiran</span>
+                            </span>
+                            <svg class="task-attachment-download" viewBox="0 0 24 24" width="22" height="22"
+                                fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <path d="M12 3.75v11m0 0 4-4m-4 4-4-4M5 16.75v3.5h14v-3.5" stroke="currentColor"
+                                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </a>
+                    <img id="attachmentPreviewImage" class="attachment-preview-image"
+                        alt="Pratinjau gambar lampiran" hidden>
+                    <iframe id="attachmentPreviewPdf" class="attachment-preview-pdf"
+                        title="Pratinjau PDF lampiran" hidden></iframe>
                 </div>
             </div>
         </section>
@@ -192,12 +258,36 @@
         const attachmentInput = document.getElementById('file');
         const attachmentStatus = document.getElementById('attachmentStatus');
         const attachmentStatusText = document.getElementById('attachmentStatusText');
+        const attachmentPreviewField = document.getElementById('attachmentPreviewField');
+        const attachmentPreview = document.getElementById('attachmentPreview');
+        const attachmentPreviewName = document.getElementById('attachmentPreviewName');
+        const attachmentPreviewImage = document.getElementById('attachmentPreviewImage');
+        const attachmentPreviewPdf = document.getElementById('attachmentPreviewPdf');
         let attachmentReader = null;
         let attachmentSelection = 0;
+        let attachmentPreviewUrl = null;
+
+        const clearAttachmentPreview = function() {
+            if (attachmentPreviewUrl !== null) {
+                URL.revokeObjectURL(attachmentPreviewUrl);
+                attachmentPreviewUrl = null;
+            }
+
+            attachmentPreviewField.hidden = true;
+            attachmentPreview.hidden = true;
+            attachmentPreview.removeAttribute('href');
+            attachmentPreview.removeAttribute('download');
+            attachmentPreviewImage.hidden = true;
+            attachmentPreviewImage.removeAttribute('src');
+            attachmentPreviewPdf.hidden = true;
+            attachmentPreviewPdf.removeAttribute('src');
+        };
 
         attachmentInput.addEventListener('change', function() {
             const file = attachmentInput.files[0];
             const currentSelection = ++attachmentSelection;
+
+            clearAttachmentPreview();
 
             if (attachmentReader !== null) {
                 attachmentReader.abort();
@@ -240,6 +330,21 @@
                     attachmentStatus.classList.remove('is-loading');
                     attachmentStatus.classList.add('is-ready');
                     attachmentStatusText.textContent = 'File siap: ' + file.name;
+                    attachmentPreviewUrl = URL.createObjectURL(file);
+                    attachmentPreviewName.textContent = file.name;
+                    attachmentPreview.href = attachmentPreviewUrl;
+                    attachmentPreview.download = file.name;
+                    attachmentPreviewField.hidden = false;
+                    attachmentPreview.hidden = false;
+
+                    if (fileExtension === 'pdf') {
+                        attachmentPreviewPdf.src = attachmentPreviewUrl;
+                        attachmentPreviewPdf.hidden = false;
+                    } else {
+                        attachmentPreviewImage.src = attachmentPreviewUrl;
+                        attachmentPreviewImage.hidden = false;
+                    }
+
                     attachmentReader = null;
                 };
 

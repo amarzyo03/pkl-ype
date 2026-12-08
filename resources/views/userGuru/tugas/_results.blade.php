@@ -3,9 +3,17 @@
         <thead>
             <tr>
                 <th style="width:32px">#</th>
-                <th>Tanggal</th>
-                <th>Judul</th>
-                <th>Lampiran</th>
+                @foreach (['tanggal' => 'Tanggal', 'judul' => 'Judul', 'file' => 'Lampiran'] as $column => $label)
+                    <th aria-sort="{{ $sort === $column ? ($direction === 'asc' ? 'ascending' : 'descending') : 'none' }}">
+                        <button class="btn btn--small tugas-sort" type="button" data-sort="{{ $column }}"
+                            aria-pressed="{{ $sort === $column ? 'true' : 'false' }}">
+                            {{ $label }}
+                            <span class="tugas-sort-indicator" aria-hidden="true">
+                                {{ $sort === $column ? ($direction === 'asc' ? '↑' : '↓') : '↕' }}
+                            </span>
+                        </button>
+                    </th>
+                @endforeach
                 <th>Status</th>
                 <th>Aksi</th>
             </tr>
@@ -55,7 +63,9 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="8" class="text-center text-muted">Belum ada data tugas.</td>
+                    <td colspan="6" class="text-center text-muted">
+                        {{ $search !== '' ? 'Tidak ada tugas yang cocok dengan pencarian.' : 'Belum ada data tugas.' }}
+                    </td>
                 </tr>
             @endforelse
         </tbody>

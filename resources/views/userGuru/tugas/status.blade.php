@@ -62,32 +62,20 @@
                     <thead>
                         <tr>
                             <th style="width:32px">#</th>
-                            <th aria-sort="{{ $sort === 'nis' ? ($direction === 'asc' ? 'ascending' : 'descending') : 'none' }}">
-                                <button class="btn btn--text btn--small status-sort" type="button" data-sort="nis"
-                                    data-sort-label="NIS">
-                                    NIS <span class="status-sort-indicator" aria-hidden="true">{{ $sort === 'nis' ? ($direction === 'asc' ? '↑' : '↓') : '↕' }}</span>
-                                </button>
-                            </th>
-                            <th aria-sort="{{ $sort === 'nisn' ? ($direction === 'asc' ? 'ascending' : 'descending') : 'none' }}">
-                                <button class="btn btn--ghost btn--small status-sort" type="button" data-sort="nisn"
-                                    data-sort-label="NISN">
-                                    NISN <span class="status-sort-indicator" aria-hidden="true">{{ $sort === 'nisn' ? ($direction === 'asc' ? '↑' : '↓') : '↕' }}</span>
-                                </button>
-                            </th>
                             <th aria-sort="{{ $sort === 'nama' ? ($direction === 'asc' ? 'ascending' : 'descending') : 'none' }}">
-                                <button class="btn btn--ghost btn--small status-sort" type="button" data-sort="nama"
+                                <button class="btn btn--small status-sort" type="button" data-sort="nama"
                                     data-sort-label="Nama Siswa">
                                     Nama Siswa <span class="status-sort-indicator" aria-hidden="true">{{ $sort === 'nama' ? ($direction === 'asc' ? '↑' : '↓') : '↕' }}</span>
                                 </button>
                             </th>
                             <th aria-sort="{{ $sort === 'kelas' ? ($direction === 'asc' ? 'ascending' : 'descending') : 'none' }}">
-                                <button class="btn btn--ghost btn--small status-sort" type="button" data-sort="kelas"
+                                <button class="btn btn--small status-sort" type="button" data-sort="kelas"
                                     data-sort-label="Kelas">
                                     Kelas <span class="status-sort-indicator" aria-hidden="true">{{ $sort === 'kelas' ? ($direction === 'asc' ? '↑' : '↓') : '↕' }}</span>
                                 </button>
                             </th>
                             <th aria-sort="{{ $sort === 'status' ? ($direction === 'asc' ? 'ascending' : 'descending') : 'none' }}">
-                                <button class="btn btn--ghost btn--small status-sort" type="button" data-sort="status"
+                                <button class="btn btn--small status-sort" type="button" data-sort="status"
                                     data-sort-label="Status">
                                     Status <span class="status-sort-indicator" aria-hidden="true">{{ $sort === 'status' ? ($direction === 'asc' ? '↑' : '↓') : '↕' }}</span>
                                 </button>

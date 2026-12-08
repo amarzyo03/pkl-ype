@@ -4,7 +4,7 @@
         <div class="hero-text">
             <span class="eyebrow">Workspace · Tugas</span>
             <h1 class="hero-title">Data <span class="accent">Tugas</span></h1>
-            <p class="hero-sub">{{ $guru->nama }} | Kelola tugas, guru pemberi tugas, tanggal, dan lampirannya.</p>
+            <p class="hero-sub">{{ strtoupper($guru->nama) }} | Kelola tugas, guru pemberi tugas, tanggal, dan lampirannya.</p>
         </div>
         <div class="hero-actions">
             <a href="{{ route('tugas.add') }}" class="btn btn--primary">Tambah Tugas</a>
@@ -13,7 +13,7 @@
 
     <div class="grid">
         <section class="col-12 card">
-            <form action="{{ route('tugas') }}" method="GET" class="data-toolbar">
+            <form id="tugas-filter" action="{{ route('tugas') }}" method="GET" class="data-toolbar">
                 <div class="data-toolbar-left">
                     <div class="input-icon" style="flex:1;max-width:420px">
                         <span class="ico">
@@ -23,9 +23,11 @@
                             </svg>
                         </span>
                         <input class="input" type="search" name="search"
-                            placeholder="Cari judul, deskripsi, guru, atau tanggal..." value="{{ $search }}">
+                            placeholder="Cari judul, deskripsi, lampiran, guru, atau tanggal..." value="{{ $search }}">
                     </div>
                     <input type="hidden" name="perPage" value="{{ $tugas->perPage() }}">
+                    <input type="hidden" name="sort" value="{{ $sort }}">
+                    <input type="hidden" name="direction" value="{{ $direction }}">
                     <button type="submit" class="btn btn--ghost">Cari</button>
                 </div>
             </form>
@@ -40,9 +42,11 @@
 
     <script>
         (() => {
-            const form = document.querySelector('.data-toolbar');
+            const form = document.getElementById('tugas-filter');
             const searchInput = form.querySelector('[name="search"]');
             const perPageInput = form.querySelector('[name="perPage"]');
+            const sortInput = form.querySelector('[name="sort"]');
+            const directionInput = form.querySelector('[name="direction"]');
             const results = document.getElementById('tugas-results');
             const errorMessage = document.getElementById('tugas-ajax-error');
             let debounceTimeout;
@@ -90,6 +94,8 @@
                     const loadedUrl = new URL(url, window.location.href);
                     searchInput.value = loadedUrl.searchParams.get('search') ?? '';
                     perPageInput.value = loadedUrl.searchParams.get('perPage') ?? '15';
+                    sortInput.value = loadedUrl.searchParams.get('sort') ?? 'id';
+                    directionInput.value = loadedUrl.searchParams.get('direction') ?? 'desc';
                 } catch (error) {
                     if (error.name === 'AbortError') {
                         return;
@@ -129,6 +135,20 @@
             });
 
             results.addEventListener('click', (event) => {
+                const sortButton = event.target.closest('[data-sort]');
+                if (sortButton) {
+                    if (sortInput.value === sortButton.dataset.sort) {
+                        directionInput.value = directionInput.value === 'asc' ? 'desc' : 'asc';
+                    } else {
+                        sortInput.value = sortButton.dataset.sort;
+                        directionInput.value = 'asc';
+                    }
+
+                    loadResults(formUrl(), 'replaceState');
+
+                    return;
+                }
+
                 const link = event.target.closest('.pager a');
                 if (!link) {
                     return;

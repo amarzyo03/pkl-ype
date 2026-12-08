@@ -111,11 +111,19 @@ class userGuruController extends Controller
     {
         $query = $this->ownedTasks()->with('guru');
         $search = trim($request->string('search')->toString());
+        $sortableColumns = ['id', 'tanggal', 'judul', 'file'];
+        $requestedSort = $request->query('sort', 'id');
+        $sort = is_string($requestedSort) && in_array($requestedSort, $sortableColumns, true)
+            ? $requestedSort
+            : 'id';
+        $requestedDirection = $request->query('direction', 'desc');
+        $direction = in_array($requestedDirection, ['asc', 'desc'], true) ? $requestedDirection : 'desc';
 
         if ($search !== '') {
             $query->where(function (Builder $query) use ($search): void {
                 $query->where('judul', 'like', "%{$search}%")
                     ->orWhere('deskripsi', 'like', "%{$search}%")
+                    ->orWhere('file', 'like', "%{$search}%")
                     ->orWhere('tanggal', 'like', "%{$search}%")
                     ->orWhere('id', 'like', "%{$search}%")
                     ->orWhereHas('guru', function (Builder $guruQuery) use ($search): void {
@@ -130,16 +138,17 @@ class userGuruController extends Controller
         }
 
         $tugas = $query
-            ->orderByDesc('id')
+            ->orderBy($sort, $direction)
+            ->when($sort !== 'id', fn (Builder $query): Builder => $query->orderByDesc('id'))
             ->paginate($perPage)
             ->appends($request->query());
         $guru = $this->guru;
 
         if ($request->ajax()) {
-            return view('userGuru.tugas._results', compact('tugas'));
+            return view('userGuru.tugas._results', compact('tugas', 'sort', 'direction', 'search'));
         }
 
-        return view('userGuru.tugas.index', compact('tugas', 'guru', 'search'));
+        return view('userGuru.tugas.index', compact('tugas', 'guru', 'search', 'sort', 'direction'));
     }
 
     public function statusTugas(Request $request, string $id): View
@@ -325,8 +334,14 @@ class userGuruController extends Controller
     {
         $validated = $request->validate([
             'tanggal' => ['nullable', 'date_format:Y-m-d'],
+            'search' => ['nullable', 'string', 'max:100'],
+            'sort' => ['nullable', 'in:tanggal,nama,kelas,dudi,status'],
+            'direction' => ['nullable', 'in:asc,desc'],
         ]);
         $tanggal = $validated['tanggal'] ?? null;
+        $search = trim($validated['search'] ?? '');
+        $sort = $validated['sort'] ?? 'tanggal';
+        $direction = $validated['direction'] ?? 'desc';
         $absensi = absensiModel::query()
             ->with(['siswa.kelas', 'siswa.pendaftaran.dudi'])
             ->when($tanggal !== null, function (Builder $query) use ($tanggal): void {
@@ -342,15 +357,56 @@ class userGuruController extends Controller
             ->orderByDesc('id')
             ->get();
 
-        if ($request->ajax()) {
-            return view('userGuru.absensi._results', compact('absensi', 'tanggal'));
+        if ($search !== '') {
+            $searchTerm = Str::lower($search);
+            $absensi = $absensi->filter(function (absensiModel $row) use ($searchTerm): bool {
+                $searchableValues = [
+                    $row->tanggal?->format('d/m/Y') ?? '',
+                    $row->siswa?->nama ?? '',
+                    $row->siswa?->kelas?->nama ?? '',
+                    $row->siswa?->pendaftaran?->dudi?->nama ?? '',
+                    $row->status,
+                ];
+
+                foreach ($searchableValues as $value) {
+                    if (Str::contains(Str::lower($value), $searchTerm)) {
+                        return true;
+                    }
+                }
+
+                return false;
+            })->values();
         }
 
-        return view('userGuru.absensi.index', compact('absensi', 'tanggal'));
+        $absensi = $absensi->sortBy(
+            fn (absensiModel $row): string|int => match ($sort) {
+                'nama' => Str::lower($row->siswa?->nama ?? ''),
+                'kelas' => Str::lower($row->siswa?->kelas?->nama ?? ''),
+                'dudi' => Str::lower($row->siswa?->pendaftaran?->dudi?->nama ?? ''),
+                'status' => Str::lower($row->status),
+                default => $row->tanggal?->timestamp ?? 0,
+            },
+            SORT_NATURAL | SORT_FLAG_CASE,
+            $direction === 'desc',
+        )->values();
+
+        if ($request->ajax()) {
+            return view('userGuru.absensi._results', compact('absensi', 'tanggal', 'search', 'sort', 'direction'));
+        }
+
+        return view('userGuru.absensi.index', compact('absensi', 'tanggal', 'search', 'sort', 'direction'));
     }
 
-    public function jurnal(): View
+    public function jurnal(Request $request): View
     {
+        $validated = $request->validate([
+            'search' => ['nullable', 'string', 'max:100'],
+            'sort' => ['nullable', 'in:tanggal,nama,kelas,dudi,kegiatan'],
+            'direction' => ['nullable', 'in:asc,desc'],
+        ]);
+        $search = trim($validated['search'] ?? '');
+        $sort = $validated['sort'] ?? 'tanggal';
+        $direction = $validated['direction'] ?? 'desc';
         $jurnal = jurnalModel::query()
             ->with(['siswa.kelas', 'siswa.pendaftaran.dudi'])
             ->whereHas('siswa.pendaftaran', function (Builder $query): void {
@@ -363,7 +419,44 @@ class userGuruController extends Controller
             ->orderByDesc('id')
             ->get();
 
-        return view('userGuru.jurnal.index', compact('jurnal'));
+        if ($search !== '') {
+            $searchTerm = Str::lower($search);
+            $jurnal = $jurnal->filter(function (jurnalModel $item) use ($searchTerm): bool {
+                $searchableValues = [
+                    Carbon::parse($item->tanggal)->format('d/m/Y'),
+                    $item->siswa?->nama ?? '',
+                    $item->siswa?->kelas?->nama ?? '',
+                    $item->siswa?->pendaftaran?->dudi?->nama ?? '',
+                    $item->kegiatan,
+                ];
+
+                foreach ($searchableValues as $value) {
+                    if (Str::contains(Str::lower($value), $searchTerm)) {
+                        return true;
+                    }
+                }
+
+                return false;
+            })->values();
+        }
+
+        $jurnal = $jurnal->sortBy(
+            fn (jurnalModel $item): string|int => match ($sort) {
+                'nama' => Str::lower($item->siswa?->nama ?? ''),
+                'kelas' => Str::lower($item->siswa?->kelas?->nama ?? ''),
+                'dudi' => Str::lower($item->siswa?->pendaftaran?->dudi?->nama ?? ''),
+                'kegiatan' => Str::lower($item->kegiatan),
+                default => Carbon::parse($item->tanggal)->timestamp,
+            },
+            SORT_NATURAL | SORT_FLAG_CASE,
+            $direction === 'desc',
+        )->values();
+
+        if ($request->ajax()) {
+            return view('userGuru.jurnal._results', compact('jurnal', 'search', 'sort', 'direction'));
+        }
+
+        return view('userGuru.jurnal.index', compact('jurnal', 'search', 'sort', 'direction'));
     }
 
     private function ownedTasks(): Builder

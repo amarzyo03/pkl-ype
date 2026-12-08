@@ -47,6 +47,50 @@
     <link href="/assets/style.css" rel="stylesheet">
     <link href="/assets/toasts.css" rel="stylesheet">
     <style>
+        .auth-main {
+            background-image: url("{{ asset('assets/static/background.jpg') }}");
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            isolation: isolate;
+            position: relative;
+        }
+
+        .auth-main::before {
+            background: rgba(255, 255, 255, .76);
+            content: "";
+            inset: 0;
+            pointer-events: none;
+            position: absolute;
+            z-index: 0;
+        }
+
+        :root[data-theme="dark"] .auth-main::before {
+            background: rgba(7, 12, 24, .78);
+        }
+
+        .auth-main > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .auth-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            box-shadow: var(--shadow-card);
+            box-sizing: border-box;
+            padding: 24px;
+        }
+
+        .auth-logo {
+            display: block;
+            height: 88px;
+            margin: 0 auto 16px;
+            object-fit: contain;
+            width: 88px;
+        }
+
         .input-icon .password-input {
             padding-right: 42px;
         }
@@ -83,12 +127,48 @@
         .password-visibility-slash.is-hidden {
             display: none;
         }
+
+        .auth-theme-picker {
+            border: 0;
+            margin: 20px 0 0;
+            padding: 0;
+        }
+
+        .auth-theme-picker legend {
+            color: var(--t-muted);
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            text-align: center;
+            width: 100%;
+        }
+
+        .auth-theme-options {
+            display: flex;
+            gap: 18px;
+            justify-content: center;
+        }
+
+        .auth-theme-option {
+            align-items: center;
+            color: var(--t-base);
+            cursor: pointer;
+            display: flex;
+            font-size: 13px;
+            gap: 7px;
+        }
+
+        .auth-theme-option input {
+            accent-color: var(--primary);
+            margin: 0;
+        }
     </style>
 </head>
 
 <body>
     <main class="auth-main">
         <div class="auth-card">
+            <img class="auth-logo" src="{{ asset('assets/static/logo-ype.png') }}" alt="Logo SMK YPE Kroya">
             <h2 style="text-align: center;">SMK YPE Kroya</h2>
             <p class="sub" style="text-align: center;">Sistem PKL | Masuk untuk mengakses dashboard</p>
             <form class="auth-form" action="{{ route('auth.login') }}" method="POST">
@@ -140,6 +220,19 @@
             </form>
 
             <div class="auth-divider">Tahun Ajaran 2026/2027</div>
+            <fieldset class="auth-theme-picker">
+                <legend>Tampilan</legend>
+                <div class="auth-theme-options">
+                    <label class="auth-theme-option">
+                        <input type="radio" name="auth-theme" value="light">
+                        Mode Terang
+                    </label>
+                    <label class="auth-theme-option">
+                        <input type="radio" name="auth-theme" value="dark">
+                        Mode Gelap
+                    </label>
+                </div>
+            </fieldset>
         </div>
 
         <div class="auth-main-bottom">&copy; 2026. TKJ. SMK YPE Kroya. All rights reserved.</div>
@@ -158,6 +251,30 @@
                 'Tampilkan password');
             passwordToggle.setAttribute('aria-pressed', String(isPasswordVisible));
             passwordVisibilitySlash.classList.toggle('is-hidden', isPasswordVisible);
+        });
+
+        const themeRadios = document.querySelectorAll('input[name="auth-theme"]');
+        const currentTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+
+        themeRadios.forEach((radio) => {
+            radio.checked = radio.value === currentTheme;
+            radio.addEventListener('change', () => {
+                if (!radio.checked) {
+                    return;
+                }
+
+                document.documentElement.setAttribute('data-theme', radio.value);
+
+                try {
+                    localStorage.setItem('dash26-theme', radio.value);
+                } catch (error) {
+                    console.error('Gagal menyimpan preferensi tema.', error);
+
+                    if (typeof window.showToast === 'function') {
+                        window.showToast('Preferensi tema tidak dapat disimpan di browser.', 'error');
+                    }
+                }
+            });
         });
     </script>
 </body>
