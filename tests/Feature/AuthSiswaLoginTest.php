@@ -68,6 +68,12 @@ class AuthSiswaLoginTest extends TestCase
             'password' => 'password-salah',
         ])->assertRedirect(route('auth'))
             ->assertSessionHas('error', 'Username atau password salah')
+            ->assertSessionHas('_old_input.username', 'siswa-pengujian')
+            ->assertSessionMissing('_old_input.password')
             ->assertSessionMissing('auth_id');
+
+        $this->get(route('auth'))
+            ->assertOk()
+            ->assertSee('value="siswa-pengujian"', false);
     }
 }

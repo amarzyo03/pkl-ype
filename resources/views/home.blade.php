@@ -7,21 +7,25 @@
     <title>SI-PKL | SMK YPE Kroya</title>
     <link rel="icon" type="image/png" href="{{ asset('assets/static/logo.png') }}">
     <meta name="description"
-        content="Sistem Informasi PKL SMK YPE Kroya untuk mengelola penempatan industri, jurnal harian, dan monitoring pelaksanaan PKL siswa.">
+        content="Sistem Informasi PKL SMK YPE Kroya untuk penempatan industri, jurnal harian, dan pemantauan PKL siswa.">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="id_ID">
     <meta property="og:site_name" content="SI-PKL | SMK YPE Kroya">
     <meta property="og:title" content="SI-PKL | SMK YPE Kroya">
     <meta property="og:description"
-        content="Sistem Informasi PKL SMK YPE Kroya untuk mengelola penempatan industri, jurnal harian, dan monitoring pelaksanaan PKL siswa.">
+        content="Sistem Informasi PKL SMK YPE Kroya untuk penempatan industri, jurnal harian, dan pemantauan PKL siswa.">
     <meta property="og:url" content="{{ url('/') }}">
     <meta property="og:image" content="{{ asset('assets/static/logo.png') }}">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1028">
+    <meta property="og:image:height" content="923">
     <meta property="og:image:alt" content="Logo PKL SMK YPE Kroya">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="SI-PKL | SMK YPE Kroya">
     <meta name="twitter:description"
-        content="Sistem Informasi PKL SMK YPE Kroya untuk mengelola penempatan industri, jurnal harian, dan monitoring pelaksanaan PKL siswa.">
+        content="Sistem Informasi PKL SMK YPE Kroya untuk penempatan industri, jurnal harian, dan pemantauan PKL siswa.">
     <meta name="twitter:image" content="{{ asset('assets/static/logo.png') }}">
+    <meta name="twitter:image:alt" content="Logo PKL SMK YPE Kroya">
     <meta name="theme-color" content="#005A9C">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="SI-PKL">

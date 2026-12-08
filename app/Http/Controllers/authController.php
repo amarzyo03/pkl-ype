@@ -32,13 +32,17 @@ class authController extends Controller
         $auth = userModel::where('username', $request->username)->first();
 
         if (! $auth || ! Hash::check($request->password, $auth->password)) {
-            return redirect()->route('auth')->with('error', 'Username atau password salah');
+            return redirect()->route('auth')
+                ->withInput($request->only('username'))
+                ->with('error', 'Username atau password salah');
         }
 
         $dashboardRoute = $this->dashboardRoute($auth->role);
 
         if ($dashboardRoute === null) {
-            return redirect()->route('auth')->with('error', 'Role pengguna tidak valid.');
+            return redirect()->route('auth')
+                ->withInput($request->only('username'))
+                ->with('error', 'Role pengguna tidak valid.');
         }
 
         Session::put('auth_id', $auth->id);

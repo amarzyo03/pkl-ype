@@ -16,6 +16,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Filesystem\FilesystemAdapter;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -141,39 +142,79 @@ class userGuruController extends Controller
         return view('userGuru.tugas.index', compact('tugas', 'guru', 'search'));
     }
 
-    public function statusTugas(string $id): View
+    public function statusTugas(Request $request, string $id): View
     {
         $tugas = $this->ownedTasks()->findOrFail($id);
-        $siswas = $this->teachingClassStudents()
-            ->orderBy('nama')
+        $allSiswas = $this->teachingClassStudents()
+            ->with('kelas')
             ->get();
         $siswaSelesaiIds = tugasStatusModel::query()
             ->where('id_tugas', $tugas->id)
             ->where('status', 'dikerjakan')
-            ->whereIn('id_siswa', $siswas->modelKeys())
+            ->whereIn('id_siswa', $allSiswas->modelKeys())
             ->pluck('id_siswa');
         $pengumpulanFiles = tugasStatusModel::query()
             ->where('id_tugas', $tugas->id)
             ->where('status', 'dikerjakan')
             ->whereNotNull('file')
-            ->whereIn('id_siswa', $siswas->modelKeys())
+            ->whereIn('id_siswa', $allSiswas->modelKeys())
             ->orderByDesc('id')
             ->get(['id_siswa', 'file'])
             ->unique('id_siswa')
             ->keyBy('id_siswa');
-        $siswaSelesai = $siswas->whereIn('id', $siswaSelesaiIds);
-        $siswaBelum = $siswas->whereNotIn('id', $siswaSelesaiIds);
-        $jumlahSelesai = $siswaSelesai->count();
-        $jumlahBelum = $siswaBelum->count();
+        $jumlahSelesai = $allSiswas->whereIn('id', $siswaSelesaiIds)->count();
+        $jumlahBelum = $allSiswas->whereNotIn('id', $siswaSelesaiIds)->count();
+        $search = trim($request->string('search')->toString());
+        $sort = $request->string('sort')->toString();
+        $sort = in_array($sort, ['nis', 'nisn', 'nama', 'kelas', 'status'], true) ? $sort : 'nama';
+        $direction = $request->string('direction')->toString() === 'desc' ? 'desc' : 'asc';
+        $siswas = $allSiswas;
 
-        return view('userGuru.tugas.status', compact(
+        if ($search !== '') {
+            $normalizedSearch = Str::lower($search);
+            $siswas = $siswas->filter(function (siswaModel $siswa) use ($normalizedSearch, $siswaSelesaiIds): bool {
+                $status = $siswaSelesaiIds->contains($siswa->id) ? 'sudah mengerjakan' : 'belum mengerjakan';
+                $searchableValues = [$siswa->nis, $siswa->nisn, $siswa->nama, $siswa->kelas?->nama, $status];
+
+                foreach ($searchableValues as $value) {
+                    if (Str::contains(Str::lower((string) $value), $normalizedSearch)) {
+                        return true;
+                    }
+                }
+
+                return false;
+            });
+        }
+
+        $siswas = $siswas->sortBy(
+            fn (siswaModel $siswa): string => match ($sort) {
+                'nis' => (string) $siswa->nis,
+                'nisn' => (string) $siswa->nisn,
+                'kelas' => (string) ($siswa->kelas?->nama ?? ''),
+                'status' => $siswaSelesaiIds->contains($siswa->id) ? 'sudah' : 'belum',
+                default => (string) $siswa->nama,
+            },
+            SORT_NATURAL | SORT_FLAG_CASE,
+            $direction === 'desc',
+        )->values();
+
+        $viewData = compact(
             'tugas',
             'siswas',
             'siswaSelesaiIds',
             'pengumpulanFiles',
             'jumlahSelesai',
             'jumlahBelum',
-        ));
+            'search',
+            'sort',
+            'direction',
+        );
+
+        if ($request->ajax()) {
+            return view('userGuru.tugas._status-results', $viewData);
+        }
+
+        return view('userGuru.tugas.status', $viewData);
     }
 
     public function downloadPengumpulanFile(string $id, string $idSiswa): StreamedResponse
@@ -203,8 +244,9 @@ class userGuruController extends Controller
     public function addTugas(): View
     {
         $guru = $this->guru;
+        $mataPelajaran = $this->teacherSubjects();
 
-        return view('userGuru.tugas.add', compact('guru'));
+        return view('userGuru.tugas.add', compact('guru', 'mataPelajaran'));
     }
 
     public function saveTugas(Request $request): RedirectResponse
@@ -212,7 +254,7 @@ class userGuruController extends Controller
         $validated = $request->validate($this->rules());
         $validated['id_guru'] = $this->guru->id;
         $validated['file'] = $request->hasFile('file')
-            ? $this->storeAttachment($request, $validated['tanggal'], $validated['judul'])
+            ? $this->storeAttachment($request->file('file'), $validated['tanggal'], $validated['judul'])
             : null;
 
         tugasModel::query()->create($validated);
@@ -224,8 +266,9 @@ class userGuruController extends Controller
     {
         $tugas = $this->ownedTasks()->with('guru')->findOrFail($id);
         $guru = $this->guru;
+        $mataPelajaran = $this->teacherSubjects();
 
-        return view('userGuru.tugas.edit', compact('tugas', 'guru'));
+        return view('userGuru.tugas.edit', compact('tugas', 'guru', 'mataPelajaran'));
     }
 
     public function updateTugas(Request $request, string $id): RedirectResponse
@@ -236,7 +279,11 @@ class userGuruController extends Controller
         $validated['id_guru'] = $this->guru->id;
 
         if ($request->hasFile('file')) {
-            $validated['file'] = $this->storeAttachment($request, $validated['tanggal'], $validated['judul']);
+            $validated['file'] = $this->storeAttachment(
+                $request->file('file'),
+                $validated['tanggal'],
+                $validated['judul'],
+            );
         } else {
             unset($validated['file']);
         }
@@ -324,6 +371,19 @@ class userGuruController extends Controller
         return tugasModel::query()->where('id_guru', $this->guru->id);
     }
 
+    private function teacherSubjects(): string
+    {
+        return guruMapelKelasModel::query()
+            ->with('mapel:id,nama')
+            ->where('id_guru', $this->guru->id)
+            ->get()
+            ->pluck('mapel.nama')
+            ->filter()
+            ->unique()
+            ->sort()
+            ->implode(', ');
+    }
+
     private function teachingClassStudents(): Builder
     {
         $classIds = guruMapelKelasModel::query()
@@ -333,13 +393,13 @@ class userGuruController extends Controller
         return siswaModel::query()->with('kelas')->whereIn('id_kelas', $classIds);
     }
 
-    private function storeAttachment(Request $request, string $tanggal, string $judul): string
+    private function storeAttachment(UploadedFile $file, string $tanggal, string $judul): string
     {
         $date = Carbon::parse($tanggal)->format('Y-m-d');
-        $filename = $date.'_'.(Str::slug($judul) ?: 'tugas').'.pdf';
+        $filename = $date.'_'.(Str::slug($judul) ?: 'tugas').'.'.$file->extension();
         $storedPath = Storage::disk('task_attachments')->putFileAs(
             'assets/static/tugas',
-            $request->file('file'),
+            $file,
             $filename,
         );
 
@@ -364,8 +424,9 @@ class userGuruController extends Controller
             'file' => [
                 'nullable',
                 'file',
-                'mimes:pdf',
-                'max:20480',
+                'mimes:jpg,jpeg,png,pdf',
+                'extensions:jpg,jpeg,png,pdf',
+                'max:1024',
             ],
         ];
     }

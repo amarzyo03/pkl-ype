@@ -46,6 +46,44 @@
     <script defer="defer" src="/assets/toasts.js"></script>
     <link href="/assets/style.css" rel="stylesheet">
     <link href="/assets/toasts.css" rel="stylesheet">
+    <style>
+        .input-icon .password-input {
+            padding-right: 42px;
+        }
+
+        .password-toggle {
+            align-items: center;
+            background: transparent;
+            border: 0;
+            color: var(--t-muted);
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            padding: 6px;
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .password-toggle:focus-visible {
+            border-radius: 4px;
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        .password-toggle svg {
+            fill: none;
+            height: 18px;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            width: 18px;
+        }
+
+        .password-visibility-slash.is-hidden {
+            display: none;
+        }
+    </style>
 </head>
 
 <body>
@@ -65,7 +103,7 @@
                             </svg>
                         </span>
                         <input type="text" class="input" id="username" name="username" placeholder="Username"
-                            required>
+                            value="{{ old('username') }}" autocomplete="username" required>
                     </div>
                 </div>
 
@@ -81,8 +119,16 @@
                                 <path d="M7 11V7a5 5 0 0 1 10 0v4" />
                             </svg>
                         </span>
-                        <input class="input" type="password" id="password" name="password" placeholder="••••••••"
-                            required>
+                        <input class="input password-input" type="password" id="password" name="password"
+                            placeholder="••••••••" autocomplete="current-password" required>
+                        <button class="password-toggle" type="button" id="togglePassword"
+                            aria-label="Tampilkan password" aria-controls="password" aria-pressed="false">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                                <circle cx="12" cy="12" r="3" />
+                                <path class="password-visibility-slash" d="m3 3 18 18" />
+                            </svg>
+                        </button>
                     </div>
                 </div>
 
@@ -99,6 +145,21 @@
         <div class="auth-main-bottom">&copy; 2026. TKJ. SMK YPE Kroya. All rights reserved.</div>
     </main>
     @include('partials.toasts')
+    <script>
+        const passwordInput = document.getElementById('password');
+        const passwordToggle = document.getElementById('togglePassword');
+        const passwordVisibilitySlash = passwordToggle.querySelector('.password-visibility-slash');
+
+        passwordToggle.addEventListener('click', function() {
+            const isPasswordVisible = passwordInput.type === 'password';
+
+            passwordInput.type = isPasswordVisible ? 'text' : 'password';
+            passwordToggle.setAttribute('aria-label', isPasswordVisible ? 'Sembunyikan password' :
+                'Tampilkan password');
+            passwordToggle.setAttribute('aria-pressed', String(isPasswordVisible));
+            passwordVisibilitySlash.classList.toggle('is-hidden', isPasswordVisible);
+        });
+    </script>
 </body>
 
 </html>

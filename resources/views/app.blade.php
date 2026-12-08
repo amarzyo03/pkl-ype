@@ -48,6 +48,7 @@
     <link href="/assets/style.css" rel="stylesheet">
     <link href="/assets/responsive.css" rel="stylesheet">
     <link href="/assets/toasts.css" rel="stylesheet">
+    @stack('styles')
 </head>
 
 <body data-role="{{ session('auth_role') }}" data-user-name="{{ session('auth_name', session('auth_username', '')) }}"

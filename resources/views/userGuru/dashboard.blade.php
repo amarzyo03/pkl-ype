@@ -3,7 +3,7 @@
     <section class="hero">
         <div class="hero-text">
             <span class="eyebrow">{{ now()->format('l, d F Y') }}</span>
-            <h1 class="hero-title">Selamat datang, <span class="accent">{{ $guru->nama }}</span></h1>
+            <h1 class="hero-title">Selamat datang, <span class="accent">{{ strtoupper($guru->nama) }}</span></h1>
             <p class="hero-sub">Ringkasan DUDI, siswa bimbingan, absensi, dan tugas Anda.</p>
         </div>
         <div class="hero-actions">

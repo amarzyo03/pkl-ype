@@ -5,7 +5,6 @@
                 <th style="width:32px">#</th>
                 <th>Tanggal</th>
                 <th>Judul</th>
-                <th>Deskripsi</th>
                 <th>Lampiran</th>
                 <th>Status</th>
                 <th>Aksi</th>
@@ -16,11 +15,10 @@
                 <tr class="data-row">
                     <td>{{ $tugas->firstItem() + $loop->index }}</td>
                     <td>{{ $row->tanggal->format('d/m/Y') }}</td>
-                    <td>{{ $row->judul }}</td>
-                    <td>{{ \Illuminate\Support\Str::limit($row->deskripsi, 120) }}</td>
+                    <td>{{ \Illuminate\Support\Str::limit($row->judul, 25) }}</td>
                     <td>
                         @if ($row->file)
-                            <a href="{{ route('tugas.file', $row->id) }}">{{ $row->file }}</a>
+                            <a href="{{ route('tugas.file', $row->id) }}">{{ \Illuminate\Support\Str::limit($row->file, 30) }}</a>
                         @else
                             <span class="text-muted">Tidak ada</span>
                         @endif
