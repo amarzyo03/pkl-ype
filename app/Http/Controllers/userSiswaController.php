@@ -177,16 +177,32 @@ class userSiswaController extends Controller
     {
         $siswa = $this->siswa;
         $tugas = $this->availableTasksForStudent()->with('guru:id,nama')->findOrFail($id);
+        $mataPelajaran = guruMapelKelasModel::query()
+            ->with('mapel:id,nama')
+            ->where('id_guru', $tugas->id_guru)
+            ->where('id_kelas', $siswa->id_kelas)
+            ->get()
+            ->pluck('mapel.nama')
+            ->filter()
+            ->unique()
+            ->sort()
+            ->implode(', ');
         $tugas_status = tugasStatusModel::where('id_siswa', $siswa->id)->where('id_tugas', $tugas->id)->orderByDesc('id')->first();
 
-        return view('userSiswa.tugas.kerjakan', compact('siswa', 'tugas', 'tugas_status'));
+        return view('userSiswa.tugas.kerjakan', compact('siswa', 'tugas', 'tugas_status', 'mataPelajaran'));
     }
 
     public function attemptTugasKerjakan(Request $request, string $id)
     {
         $tugas = $this->availableTasksForStudent()->findOrFail($id);
         $request->validate([
-            'file' => 'required|file|mimes:pdf,jpg,jpeg|max:1024',
+            'file' => [
+                'required',
+                'file',
+                'mimes:jpg,jpeg,png,pdf',
+                'extensions:jpg,jpeg,png,pdf',
+                'max:1024',
+            ],
         ]);
 
         $siswa = $this->siswa->id;
