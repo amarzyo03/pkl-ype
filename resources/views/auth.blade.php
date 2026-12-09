@@ -69,7 +69,7 @@
             background: rgba(7, 12, 24, .78);
         }
 
-        .auth-main > * {
+        .auth-main>* {
             position: relative;
             z-index: 1;
         }
@@ -162,6 +162,75 @@
             accent-color: var(--primary);
             margin: 0;
         }
+
+        .auth-account-notice {
+            align-items: center;
+            background: transparent;
+            border: 0;
+            box-sizing: border-box;
+            color: var(--t-base);
+            font: inherit;
+            justify-content: space-between;
+            margin: 0;
+            max-height: none;
+            max-width: none;
+            padding: 20px;
+            position: fixed;
+            inset: 0;
+            height: 100vh;
+            width: 100vw;
+            z-index: 20;
+        }
+
+        .auth-account-notice[open] {
+            display: flex;
+            justify-content: center;
+        }
+
+        .auth-account-notice::backdrop {
+            background: rgba(15, 23, 42, .62);
+        }
+
+        .auth-account-notice-card {
+            align-items: flex-start;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            box-shadow: var(--shadow-card);
+            box-sizing: border-box;
+            display: flex;
+            gap: 12px;
+            justify-content: space-between;
+            max-width: 100%;
+            padding: 20px;
+            width: min(420px, 100%);
+        }
+
+        .auth-account-notice p {
+            color: var(--t-muted);
+            font-size: 13px;
+            line-height: 1.45;
+            margin: 0 0 6px;
+        }
+
+        .auth-account-notice a {
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .auth-account-notice-close {
+            align-self: flex-start;
+            font-size: 12px;
+            margin-top: 12px;
+            padding: 6px 10px;
+        }
+
+        .auth-account-notice-close:focus-visible {
+            border-radius: 4px;
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
     </style>
 </head>
 
@@ -237,8 +306,36 @@
 
         <div class="auth-main-bottom">&copy; 2026. TKJ. SMK YPE Kroya. All rights reserved.</div>
     </main>
+    <dialog class="auth-account-notice" id="authAccountNotice" aria-labelledby="authAccountNoticeTitle">
+        <div class="auth-account-notice-card">
+            <div>
+                <center>
+                    <p id="authAccountNoticeTitle">Untuk username dan password terbaru silahkan hubungi wali kelas atau
+                        pembimbing PKL masing masing</p>
+                    {{-- <a href="https://drive.google.com/drive/folders/1SWFdD4ZHvSpKmf4iJqngoEtZSj4WsIUf?usp=sharing"
+                    target="_blank" rel="noopener noreferrer">
+                    Lihat username dan password
+                </a> --}}
+
+
+                    <button class="auth-account-notice-close btn btn--danger" id="closeAuthAccountNotice"
+                        type="button">
+                        Tutup
+                    </button>
+                </center>
+            </div>
+        </div>
+    </dialog>
     @include('partials.toasts')
     <script>
+        const accountNotice = document.getElementById('authAccountNotice');
+        const closeAccountNotice = document.getElementById('closeAuthAccountNotice');
+
+        closeAccountNotice.addEventListener('click', function() {
+            accountNotice.close();
+        });
+        accountNotice.showModal();
+
         const passwordInput = document.getElementById('password');
         const passwordToggle = document.getElementById('togglePassword');
         const passwordVisibilitySlash = passwordToggle.querySelector('.password-visibility-slash');

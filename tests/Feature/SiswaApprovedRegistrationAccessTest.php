@@ -88,13 +88,42 @@ it('redirects students with pending or rejected registration from attendance jou
     'rejected registration' => 'ditolak',
 ]);
 
-it('redirects a student without a registration to the registration page', function () {
+it('redirects a student without a registration from journals to the dashboard', function () {
     $user = createStudentWithRegistrationStatus('pending');
     pendaftaranModel::query()->delete();
 
     $this->withSession(['auth_id' => $user->id, 'auth_role' => 'siswa'])
         ->get(route('userSiswa.jurnal'))
-        ->assertRedirect(route('userSiswa.pendaftaran'));
+        ->assertRedirect(route('userSiswa.dashboard'))
+        ->assertSessionHas('warning', 'Anda tidak memiliki DUDI.');
+});
+
+it('redirects students without a DUDI from attendance and journal routes to the dashboard', function () {
+    $user = createStudentWithRegistrationStatus('pending');
+    pendaftaranModel::query()->where('id_siswa', $user->id_user)->forceDelete();
+    $session = ['auth_id' => $user->id, 'auth_role' => 'siswa'];
+
+    foreach ([
+        ['GET', route('userSiswa.absensi')],
+        ['GET', route('userSiswa.absensi.add')],
+        ['POST', route('absensi.save')],
+        ['GET', route('absensi.edit', 1)],
+        ['PUT', route('absensi.update', 1)],
+        ['GET', route('userSiswa.jurnal')],
+        ['GET', route('userSiswa.jurnal.add')],
+        ['POST', route('userSiswa.jurnal.save')],
+        ['GET', route('userSiswa.jurnal.edit', 1)],
+        ['PUT', route('userSiswa.jurnal.update', 1)],
+        ['DELETE', route('userSiswa.jurnal.delete', 1)],
+    ] as [$method, $url]) {
+        $this->withSession($session)
+            ->call($method, $url)
+            ->assertRedirect(route('userSiswa.dashboard'))
+            ->assertSessionHas('warning', 'Anda tidak memiliki DUDI.');
+    }
+
+    $this->assertDatabaseCount('tb_absensi', 0);
+    $this->assertDatabaseCount('tb_jurnal', 0);
 });
 
 it('allows access to attendance journals and tasks after registration is approved', function () {

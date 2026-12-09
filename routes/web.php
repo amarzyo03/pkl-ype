@@ -168,18 +168,20 @@ Route::middleware(['siswaMiddleware'])->group(function () {
     Route::post('/id/siswa/tugas/kerjakan/{id}', [userSiswaController::class, 'attemptTugasKerjakan'])->name('userSiswa.tugas.kerjakan.attempt');
     Route::post('/id/siswa/tugas/batalkan/{id}', [userSiswaController::class, 'cancelTugasKerjakan'])->name('userSiswa.tugas.kerjakan.cancel');
 
-    // === ABSENSI ===== ##
-    Route::get('/id/siswa/absensi', [userSiswaController::class, 'absensi'])->name('userSiswa.absensi');
-    Route::get('/id/siswa/absensi/add', [userSiswaController::class, 'addAbsensi'])->name('userSiswa.absensi.add');
-    Route::post('/id/siswa/absensi/save', [userSiswaController::class, 'saveAbsensi'])->name('absensi.save');
-    Route::get('/id/siswa/absensi/edit/{id}', [userSiswaController::class, 'editAbsensi'])->name('absensi.edit');
-    Route::put('/id/siswa/absensi/update/{id}', [userSiswaController::class, 'updateAbsensi'])->name('absensi.update');
+    Route::middleware('siswaDudiMiddleware')->group(function () {
+        // === ABSENSI ===== ##
+        Route::get('/id/siswa/absensi', [userSiswaController::class, 'absensi'])->name('userSiswa.absensi');
+        Route::get('/id/siswa/absensi/add', [userSiswaController::class, 'addAbsensi'])->name('userSiswa.absensi.add');
+        Route::post('/id/siswa/absensi/save', [userSiswaController::class, 'saveAbsensi'])->name('absensi.save');
+        Route::get('/id/siswa/absensi/edit/{id}', [userSiswaController::class, 'editAbsensi'])->name('absensi.edit');
+        Route::put('/id/siswa/absensi/update/{id}', [userSiswaController::class, 'updateAbsensi'])->name('absensi.update');
 
-    // === JURNAL ===== ##
-    Route::get('/id/siswa/jurnal', [userSiswaController::class, 'jurnal'])->name('userSiswa.jurnal');
-    Route::get('/id/siswa/jurnal/add', [userSiswaController::class, 'addJurnal'])->name('userSiswa.jurnal.add');
-    Route::post('/id/siswa/jurnal/save', [userSiswaController::class, 'saveJurnal'])->name('userSiswa.jurnal.save');
-    Route::get('/id/siswa/jurnal/edit/{id}', [userSiswaController::class, 'editJurnal'])->name('userSiswa.jurnal.edit');
-    Route::put('/id/siswa/jurnal/update/{id}', [userSiswaController::class, 'updateJurnal'])->name('userSiswa.jurnal.update');
-    Route::delete('/id/siswa/jurnal/delete/{id}', [userSiswaController::class, 'deleteJurnal'])->name('userSiswa.jurnal.delete');
+        // === JURNAL ===== ##
+        Route::get('/id/siswa/jurnal', [userSiswaController::class, 'jurnal'])->name('userSiswa.jurnal');
+        Route::get('/id/siswa/jurnal/add', [userSiswaController::class, 'addJurnal'])->name('userSiswa.jurnal.add');
+        Route::post('/id/siswa/jurnal/save', [userSiswaController::class, 'saveJurnal'])->name('userSiswa.jurnal.save');
+        Route::get('/id/siswa/jurnal/edit/{id}', [userSiswaController::class, 'editJurnal'])->name('userSiswa.jurnal.edit');
+        Route::put('/id/siswa/jurnal/update/{id}', [userSiswaController::class, 'updateJurnal'])->name('userSiswa.jurnal.update');
+        Route::delete('/id/siswa/jurnal/delete/{id}', [userSiswaController::class, 'deleteJurnal'])->name('userSiswa.jurnal.delete');
+    });
 });
