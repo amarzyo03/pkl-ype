@@ -16,6 +16,7 @@ class tugasModel extends Model
 
     protected $fillable = [
         'id_guru',
+        'id_mapel',
         'tanggal',
         'judul',
         'deskripsi',
@@ -32,5 +33,10 @@ class tugasModel extends Model
     public function guru(): BelongsTo
     {
         return $this->belongsTo(guruModel::class, 'id_guru')->withTrashed();
+    }
+
+    public function mapel(): BelongsTo
+    {
+        return $this->belongsTo(mapelModel::class, 'id_mapel')->withTrashed();
     }
 }

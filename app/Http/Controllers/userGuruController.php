@@ -7,6 +7,7 @@ use App\Models\dudiModel;
 use App\Models\guruMapelKelasModel;
 use App\Models\guruModel;
 use App\Models\jurnalModel;
+use App\Models\mapelModel;
 use App\Models\pendaftaranModel;
 use App\Models\siswaModel;
 use App\Models\tugasModel;
@@ -18,8 +19,10 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 use RuntimeException;
 use Symfony\Component\HttpFoundation\StreamedResponse;
@@ -109,7 +112,7 @@ class userGuruController extends Controller
 
     public function tugas(Request $request): View
     {
-        $query = $this->ownedTasks()->with('guru');
+        $query = $this->ownedTasks()->with(['guru:id,nama', 'mapel:id,nama']);
         $search = trim($request->string('search')->toString());
         $sortableColumns = ['id', 'tanggal', 'judul', 'file'];
         $requestedSort = $request->query('sort', 'id');
@@ -128,6 +131,9 @@ class userGuruController extends Controller
                     ->orWhere('id', 'like', "%{$search}%")
                     ->orWhereHas('guru', function (Builder $guruQuery) use ($search): void {
                         $guruQuery->where('nama', 'like', "%{$search}%");
+                    })
+                    ->orWhereHas('mapel', function (Builder $mapelQuery) use ($search): void {
+                        $mapelQuery->where('nama', 'like', "%{$search}%");
                     });
             });
         }
@@ -153,7 +159,9 @@ class userGuruController extends Controller
 
     public function statusTugas(Request $request, string $id): View
     {
-        $tugas = $this->ownedTasks()->findOrFail($id);
+        $tugas = $this->ownedTasks()
+            ->with(['guru:id,nama', 'mapel:id,nama'])
+            ->findOrFail($id);
         $allSiswas = $this->teachingClassStudents()
             ->with('kelas')
             ->get();
@@ -464,17 +472,16 @@ class userGuruController extends Controller
         return tugasModel::query()->where('id_guru', $this->guru->id);
     }
 
-    private function teacherSubjects(): string
+    private function teacherSubjects(): Collection
     {
-        return guruMapelKelasModel::query()
-            ->with('mapel:id,nama')
+        $subjectIds = guruMapelKelasModel::query()
             ->where('id_guru', $this->guru->id)
-            ->get()
-            ->pluck('mapel.nama')
-            ->filter()
-            ->unique()
-            ->sort()
-            ->implode(', ');
+            ->select('id_mapel');
+
+        return mapelModel::query()
+            ->whereIn('id', $subjectIds)
+            ->orderBy('nama')
+            ->get(['id', 'nama']);
     }
 
     private function teachingClassStudents(): Builder
@@ -511,6 +518,11 @@ class userGuruController extends Controller
     private function rules(): array
     {
         return [
+            'id_mapel' => [
+                'required',
+                'integer',
+                Rule::in($this->teacherSubjects()->pluck('id')),
+            ],
             'tanggal' => ['required', 'date'],
             'judul' => ['required', 'string', 'max:255'],
             'deskripsi' => ['required', 'string'],

@@ -3,7 +3,7 @@
         <thead>
             <tr>
                 <th style="width:32px">#</th>
-                @foreach (['tanggal' => 'Tanggal', 'judul' => 'Judul', 'file' => 'Lampiran'] as $column => $label)
+                @foreach (['tanggal' => 'Tanggal', 'judul' => 'Judul', 'file' => 'Lampiran', 'mapel' => 'Mata Pelajaran'] as $column => $label)
                     <th aria-sort="{{ $sort === $column ? ($direction === 'asc' ? 'ascending' : 'descending') : 'none' }}">
                         <button class="btn btn--small tugas-sort" type="button" data-sort="{{ $column }}"
                             aria-pressed="{{ $sort === $column ? 'true' : 'false' }}">
@@ -31,6 +31,7 @@
                             <span class="text-muted">Tidak ada</span>
                         @endif
                     </td>
+                    <td>{{ $row->mapel?->nama ?? 'Mata pelajaran tidak tersedia' }}</td>
                     <td>
                         <a href="{{ route('tugas.status', $row->id) }}" class="btn btn--ghost btn--small">
                             Lihat status
@@ -63,7 +64,7 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="6" class="text-center text-muted">
+                    <td colspan="8" class="text-center text-muted">
                         {{ $search !== '' ? 'Tidak ada tugas yang cocok dengan pencarian.' : 'Belum ada data tugas.' }}
                     </td>
                 </tr>

@@ -26,8 +26,12 @@ class UserGuruTaskStatusSearchTest extends TestCase
             ->get(route('tugas.status', $task->id))
             ->assertOk()
             ->assertViewIs('userGuru.tugas.status')
+            ->assertSee('Guru: Guru Status AJAX')
+            ->assertSee('Mata Pelajaran: Mapel Status AJAX')
+            ->assertSee('Judul Tugas: Tugas Status AJAX')
             ->assertSee('id="status-search-form"', false)
-            ->assertSee('data-sort="nis"', false)
+            ->assertSee('data-sort="nama"', false)
+            ->assertSee('data-sort="kelas"', false)
             ->assertSee('data-sort="status"', false);
     }
 
@@ -96,6 +100,7 @@ class UserGuruTaskStatusSearchTest extends TestCase
         ]);
         $task = tugasModel::query()->create([
             'id_guru' => $teacher->id,
+            'id_mapel' => $mapel->id,
             'tanggal' => '2026-12-01',
             'judul' => 'Tugas Status AJAX',
             'deskripsi' => 'Tes pencarian dan pengurutan.',

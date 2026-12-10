@@ -74,23 +74,51 @@ class UserGuruTaskSubjectTest extends TestCase
             'role' => 'guru',
             'status' => 'active',
         ]);
-        $expectedInput = 'value="Bahasa Indonesia, Matematika" readonly';
-
         $this->withSession(['auth_id' => $user->id, 'auth_role' => 'guru'])
             ->get(route('tugas.add'))
             ->assertOk()
-            ->assertSee($expectedInput, false)
+            ->assertSee('name="id_mapel"', false)
+            ->assertSee('value="'.$indonesian->id.'"', false)
+            ->assertSee('value="'.$math->id.'"', false)
             ->assertDontSee('Mapel Guru Lain');
 
         $task = tugasModel::query()->create([
             'id_guru' => $teacher->id,
+            'id_mapel' => $indonesian->id,
             'tanggal' => '2026-12-01',
             'judul' => 'Tugas Mapel',
             'deskripsi' => 'Deskripsi tugas.',
         ]);
 
-        $this->get(route('tugas.edit', $task->id))
-            ->assertOk()
-            ->assertSee($expectedInput, false);
+        $editResponse = $this->get(route('tugas.edit', $task->id))
+            ->assertOk();
+        $this->assertMatchesRegularExpression(
+            '/<option value="'.$indonesian->id.'"\s+selected>/',
+            $editResponse->getContent(),
+        );
+
+        $this->post(route('tugas.save'), [
+            'id_mapel' => $math->id,
+            'tanggal' => '2026-12-02',
+            'judul' => 'Tugas Matematika',
+            'deskripsi' => 'Deskripsi tugas matematika.',
+        ])
+            ->assertRedirect(route('tugas'));
+
+        $this->assertDatabaseHas('tb_tugas', [
+            'id_guru' => $teacher->id,
+            'id_mapel' => $math->id,
+            'judul' => 'Tugas Matematika',
+        ]);
+
+        $this->from(route('tugas.add'))
+            ->post(route('tugas.save'), [
+                'id_mapel' => $otherSubject->id,
+                'tanggal' => '2026-12-03',
+                'judul' => 'Tugas Mapel Lain',
+                'deskripsi' => 'Tidak boleh disimpan.',
+            ])
+            ->assertRedirect(route('tugas.add'))
+            ->assertSessionHasErrors('id_mapel');
     }
 }

@@ -17,6 +17,7 @@
                             <th style="width: 32px">#</th>
                             <th>Tanggal</th>
                             <th>Guru</th>
+                            <th>Mata Pelajaran</th>
                             <th>Judul</th>
                             <th>Aksi</th>
                         </tr>
@@ -27,6 +28,7 @@
                                 <td>{{ $loop->iteration }}</td>
                                 <td>{{ $row->tanggal->format('d/m/Y') }}</td>
                                 <td>{{ $row->guru?->nama ?? 'Guru tidak tersedia' }}</td>
+                                <td>{{ $row->mapel?->nama ?? 'Mata pelajaran tidak tersedia' }}</td>
                                 <td>{{ $row->judul }}</td>
                                 <td>
                                     <a href="{{ route('userSiswa.tugas.kerjakan.attempt', $row->id) }}"

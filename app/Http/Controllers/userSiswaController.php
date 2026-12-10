@@ -164,8 +164,8 @@ class userSiswaController extends Controller
         }
 
         $tugas = $this->availableTasksForStudent()
-            ->select(['id', 'id_guru', 'tanggal', 'judul'])
-            ->with('guru:id,nama')
+            ->select(['id', 'id_guru', 'id_mapel', 'tanggal', 'judul'])
+            ->with(['guru:id,nama', 'mapel:id,nama'])
             ->orderByDesc('tanggal')
             ->orderByDesc('id')
             ->get();
@@ -176,20 +176,12 @@ class userSiswaController extends Controller
     public function tugasKerjakan($id)
     {
         $siswa = $this->siswa;
-        $tugas = $this->availableTasksForStudent()->with('guru:id,nama')->findOrFail($id);
-        $mataPelajaran = guruMapelKelasModel::query()
-            ->with('mapel:id,nama')
-            ->where('id_guru', $tugas->id_guru)
-            ->where('id_kelas', $siswa->id_kelas)
-            ->get()
-            ->pluck('mapel.nama')
-            ->filter()
-            ->unique()
-            ->sort()
-            ->implode(', ');
+        $tugas = $this->availableTasksForStudent()
+            ->with(['guru:id,nama', 'mapel:id,nama'])
+            ->findOrFail($id);
         $tugas_status = tugasStatusModel::where('id_siswa', $siswa->id)->where('id_tugas', $tugas->id)->orderByDesc('id')->first();
 
-        return view('userSiswa.tugas.kerjakan', compact('siswa', 'tugas', 'tugas_status', 'mataPelajaran'));
+        return view('userSiswa.tugas.kerjakan', compact('siswa', 'tugas', 'tugas_status'));
     }
 
     public function attemptTugasKerjakan(Request $request, string $id)

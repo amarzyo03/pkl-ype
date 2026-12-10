@@ -170,8 +170,24 @@
                 </div>
                 <div class="field">
                     <label class="field-label" for="mata_pelajaran">Mata Pelajaran</label>
-                    <input id="mata_pelajaran" class="input" type="text"
-                        value="{{ $mataPelajaran !== '' ? $mataPelajaran : 'Belum ada mata pelajaran' }}" readonly>
+                    <select id="mata_pelajaran" class="input" name="id_mapel" required>
+                        @if ($mataPelajaran->isEmpty())
+                            <option value="">Belum ada mata pelajaran</option>
+                        @else
+                            @if ($mataPelajaran->count() > 1)
+                                <option value="">Pilih mata pelajaran</option>
+                            @endif
+                            @foreach ($mataPelajaran as $mapel)
+                                <option value="{{ $mapel->id }}"
+                                    @selected((int) old('id_mapel', isset($tugas) ? $tugas->id_mapel : ($mataPelajaran->count() === 1 ? $mataPelajaran->first()->id : null)) === $mapel->id)>
+                                    {{ $mapel->nama }}
+                                </option>
+                            @endforeach
+                        @endif
+                    </select>
+                    @error('id_mapel')
+                        <small role="alert">{{ $message }}</small>
+                    @enderror
                 </div>
                 <div class="field">
                     <label class="field-label" for="tanggal">Tanggal <span class="req">*</span></label>

@@ -27,9 +27,19 @@ it('shows active tasks with a kerjakan link for each task', function () {
         'nama' => 'Mapel Tugas',
         'jenis' => 'produktif',
     ]);
+    $mapelLain = mapelModel::query()->create([
+        'kode' => 'tugas-lain',
+        'nama' => 'Mapel Lain Guru',
+        'jenis' => 'produktif',
+    ]);
     guruMapelKelasModel::query()->create([
         'id_guru' => $guru->id,
         'id_mapel' => $mapel->id,
+        'id_kelas' => $kelas->id,
+    ]);
+    guruMapelKelasModel::query()->create([
+        'id_guru' => $guru->id,
+        'id_mapel' => $mapelLain->id,
         'id_kelas' => $kelas->id,
     ]);
     $siswa = siswaModel::query()->create([
@@ -48,6 +58,7 @@ it('shows active tasks with a kerjakan link for each task', function () {
 
     $tugas = tugasModel::query()->create([
         'id_guru' => $guru->id,
+        'id_mapel' => $mapel->id,
         'tanggal' => '2026-10-20',
         'judul' => 'Tugas Aktif',
         'deskripsi' => 'Deskripsi tugas.',
@@ -68,6 +79,8 @@ it('shows active tasks with a kerjakan link for each task', function () {
         ->assertOk()
         ->assertSee('Tugas Aktif')
         ->assertSee('Guru Tugas')
+        ->assertSee('Mapel Tugas')
+        ->assertDontSee('Mapel Lain Guru')
         ->assertSee('20/10/2026')
         ->assertSee(route('userSiswa.tugas.kerjakan', $tugas->id), false)
         ->assertDontSee('Tugas Terhapus');
@@ -157,6 +170,7 @@ it('allows a student to submit a PDF and marks the task as completed', function 
     ]);
     $tugas = tugasModel::query()->create([
         'id_guru' => $guru->id,
+        'id_mapel' => $mapel->id,
         'tanggal' => '2026-10-20',
         'judul' => 'Laporan Praktik',
         'deskripsi' => 'Buat laporan dalam format PDF.',
@@ -174,6 +188,7 @@ it('allows a student to submit a PDF and marks the task as completed', function 
         ->assertOk()
         ->assertSee('Siswa Pengumpul')
         ->assertSee('Guru Pengampu')
+        ->assertSee('value="Praktik"', false)
         ->assertSee('Laporan Praktik')
         ->assertSee('Buat laporan dalam format PDF.')
         ->assertSee('Belum dikerjakan')

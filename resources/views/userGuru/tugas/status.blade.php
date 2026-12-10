@@ -12,6 +12,12 @@
         .status-sort.is-active {
             color: var(--primary);
         }
+
+        .task-status-details {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
     </style>
 @endpush
 
@@ -31,8 +37,10 @@
         <section class="col-12 card">
             <div class="card-head">
                 <div class="card-title-wrap">
-                    <span class="eyebrow">Rekap pengerjaan</span>
-                    <h2 class="card-title" id="status-student-count">Status Siswa ({{ $siswas->count() }})</h2>
+                    <span class="eyebrow">
+                        Rekap pengerjaan | {{ $tugas->mapel?->nama ?? 'Mata pelajaran tidak tersedia' }}
+                    </span>
+                    <p class="text-muted" id="status-student-count">Status Siswa ({{ $siswas->count() }}) | {{ ucfirst($tugas->judul) }}</p>
                 </div>
             </div>
             <form id="status-search-form" action="{{ route('tugas.status', $tugas->id) }}" method="GET"

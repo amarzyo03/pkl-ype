@@ -2,7 +2,9 @@
 
 namespace Tests\Feature;
 
+use App\Models\guruMapelKelasModel;
 use App\Models\guruModel;
+use App\Models\mapelModel;
 use App\Models\tugasModel;
 use App\Models\userModel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -13,6 +15,8 @@ use Tests\TestCase;
 class UserGuruTaskAttachmentTest extends TestCase
 {
     use RefreshDatabase;
+
+    private int $subjectId;
 
     public function test_task_upload_accepts_supported_file_types(): void
     {
@@ -31,6 +35,7 @@ class UserGuruTaskAttachmentTest extends TestCase
             $title = 'Lampiran '.$index;
 
             $this->post(route('tugas.save'), [
+                'id_mapel' => $this->subjectId,
                 'tanggal' => '2026-12-01',
                 'judul' => $title,
                 'deskripsi' => 'Materi tugas.',
@@ -48,6 +53,7 @@ class UserGuruTaskAttachmentTest extends TestCase
         $this->signInAsTeacher();
 
         $this->post(route('tugas.save'), [
+            'id_mapel' => $this->subjectId,
             'tanggal' => '2026-12-01',
             'judul' => 'File terlalu besar',
             'deskripsi' => 'Materi tugas.',
@@ -55,6 +61,7 @@ class UserGuruTaskAttachmentTest extends TestCase
         ])->assertSessionHasErrors('file');
 
         $this->post(route('tugas.save'), [
+            'id_mapel' => $this->subjectId,
             'tanggal' => '2026-12-01',
             'judul' => 'Tipe file salah',
             'deskripsi' => 'Materi tugas.',
@@ -80,5 +87,16 @@ class UserGuruTaskAttachmentTest extends TestCase
         ]);
 
         $this->withSession(['auth_id' => $user->id, 'auth_role' => 'guru']);
+        $subject = mapelModel::query()->create([
+            'kode' => 'lampiran',
+            'nama' => 'Mata Pelajaran Lampiran',
+            'jenis' => 'produktif',
+        ]);
+        guruMapelKelasModel::query()->create([
+            'id_guru' => $teacher->id,
+            'id_mapel' => $subject->id,
+            'id_kelas' => 1,
+        ]);
+        $this->subjectId = $subject->id;
     }
 }

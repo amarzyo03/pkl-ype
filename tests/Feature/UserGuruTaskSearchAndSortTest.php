@@ -2,7 +2,9 @@
 
 namespace Tests\Feature;
 
+use App\Models\guruMapelKelasModel;
 use App\Models\guruModel;
+use App\Models\mapelModel;
 use App\Models\tugasModel;
 use App\Models\userModel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -23,7 +25,9 @@ class UserGuruTaskSearchAndSortTest extends TestCase
             ->assertSee('name="search"', false)
             ->assertSee('data-sort="tanggal"', false)
             ->assertSee('data-sort="judul"', false)
-            ->assertSee('data-sort="file"', false);
+            ->assertSee('data-sort="file"', false)
+            ->assertSee('Mata Pelajaran')
+            ->assertSee('Mapel Task Search');
     }
 
     public function test_ajax_search_and_sort_are_applied_to_the_paginated_results(): void
@@ -54,6 +58,16 @@ class UserGuruTaskSearchAndSortTest extends TestCase
     private function createTaskFixture(): array
     {
         $guru = guruModel::query()->create(['nama' => 'Guru Task Search']);
+        $mapel = mapelModel::query()->create([
+            'kode' => 'TASK-SEARCH',
+            'nama' => 'Mapel Task Search',
+            'jenis' => 'produktif',
+        ]);
+        guruMapelKelasModel::query()->create([
+            'id_guru' => $guru->id,
+            'id_mapel' => $mapel->id,
+            'id_kelas' => 1,
+        ]);
         $user = userModel::query()->create([
             'id_user' => (string) $guru->id,
             'username' => 'guru-task-search',
@@ -69,6 +83,7 @@ class UserGuruTaskSearchAndSortTest extends TestCase
         ] as $taskData) {
             tugasModel::query()->create([
                 'id_guru' => $guru->id,
+                'id_mapel' => $mapel->id,
                 'tanggal' => '2026-12-08',
                 ...$taskData,
             ]);

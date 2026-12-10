@@ -1,5 +1,7 @@
 <?php
 
+use App\Models\guruMapelKelasModel;
+use App\Models\mapelModel;
 use App\Models\tugasModel;
 use App\Models\userModel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -13,6 +15,26 @@ it('can create, update, download, and soft delete a task with its attachment', f
 
     $guruPertama = createGuruForTest(['nama' => 'Guru A']);
     $guruKedua = createGuruForTest(['nama' => 'Guru B']);
+    $mapelMatematika = mapelModel::query()->create([
+        'kode' => 'mtk',
+        'nama' => 'Matematika',
+        'jenis' => 'produktif',
+    ]);
+    $mapelBahasa = mapelModel::query()->create([
+        'kode' => 'bhs',
+        'nama' => 'Bahasa Indonesia',
+        'jenis' => 'produktif',
+    ]);
+    guruMapelKelasModel::query()->create([
+        'id_guru' => $guruPertama->id,
+        'id_mapel' => $mapelMatematika->id,
+        'id_kelas' => 1,
+    ]);
+    guruMapelKelasModel::query()->create([
+        'id_guru' => $guruPertama->id,
+        'id_mapel' => $mapelBahasa->id,
+        'id_kelas' => 1,
+    ]);
     $user = userModel::query()->create([
         'id_user' => (string) $guruPertama->id,
         'username' => 'user-guru-a',
@@ -26,10 +48,13 @@ it('can create, update, download, and soft delete a task with its attachment', f
         ->assertOk()
         ->assertViewIs('userGuru.tugas.add')
         ->assertSee('name="id_guru" value="'.$guruPertama->id.'"', false)
-        ->assertSee('value="GURU A" readonly', false);
+        ->assertSee('value="GURU A" readonly', false)
+        ->assertSee('value="'.$mapelMatematika->id.'"', false)
+        ->assertSee('value="'.$mapelBahasa->id.'"', false);
 
     $this->post(route('tugas.save'), [
         'id_guru' => $guruPertama->id,
+        'id_mapel' => $mapelBahasa->id,
         'tanggal' => '2026-10-20',
         'judul' => 'Matematika',
         'deskripsi' => 'Kerjakan latihan halaman 10.',
@@ -42,6 +67,7 @@ it('can create, update, download, and soft delete a task with its attachment', f
     $this->assertDatabaseHas('tb_tugas', [
         'id' => $tugas->id,
         'id_guru' => $guruPertama->id,
+        'id_mapel' => $mapelBahasa->id,
         'tanggal' => '2026-10-20 00:00:00',
         'judul' => 'Matematika',
         'deskripsi' => 'Kerjakan latihan halaman 10.',
@@ -66,6 +92,7 @@ it('can create, update, download, and soft delete a task with its attachment', f
 
     $this->put(route('tugas.update', $tugas->id), [
         'id_guru' => $guruPertama->id,
+        'id_mapel' => $mapelMatematika->id,
         'tanggal' => '2026-10-21',
         'judul' => 'Matematika Revisi',
         'deskripsi' => 'Kerjakan latihan halaman 12.',
@@ -77,6 +104,7 @@ it('can create, update, download, and soft delete a task with its attachment', f
 
     $this->put(route('tugas.update', $tugas->id), [
         'id_guru' => $guruKedua->id,
+        'id_mapel' => $mapelMatematika->id,
         'tanggal' => '2026-10-22',
         'judul' => 'Matematika Revisi',
         'deskripsi' => 'Kerjakan latihan halaman 12.',
@@ -89,6 +117,7 @@ it('can create, update, download, and soft delete a task with its attachment', f
     $this->assertDatabaseHas('tb_tugas', [
         'id' => $tugas->id,
         'id_guru' => $guruPertama->id,
+        'id_mapel' => $mapelMatematika->id,
         'tanggal' => '2026-10-22 00:00:00',
         'judul' => 'Matematika Revisi',
         'file' => '2026-10-22_matematika-revisi.pdf',
@@ -104,6 +133,16 @@ it('can create, update, download, and soft delete a task with its attachment', f
 
 it('allows creating a task without an optional attachment', function () {
     $guru = createGuruForTest(['nama' => 'Guru Tanpa Lampiran']);
+    $mapel = mapelModel::query()->create([
+        'kode' => 'tanpa-lampiran',
+        'nama' => 'Mapel Tanpa Lampiran',
+        'jenis' => 'produktif',
+    ]);
+    guruMapelKelasModel::query()->create([
+        'id_guru' => $guru->id,
+        'id_mapel' => $mapel->id,
+        'id_kelas' => 1,
+    ]);
     $user = userModel::query()->create([
         'id_user' => (string) $guru->id,
         'username' => 'user-guru-tanpa-lampiran',
@@ -114,6 +153,7 @@ it('allows creating a task without an optional attachment', function () {
 
     $this->withSession(['auth_id' => $user->id, 'auth_role' => 'guru'])
         ->post(route('tugas.save'), [
+            'id_mapel' => $mapel->id,
             'tanggal' => '2026-10-20 00:00:00',
             'judul' => 'Tugas tanpa lampiran',
             'deskripsi' => 'Lampiran tidak wajib.',
@@ -121,6 +161,7 @@ it('allows creating a task without an optional attachment', function () {
 
     $this->assertDatabaseHas('tb_tugas', [
         'id_guru' => $guru->id,
+        'id_mapel' => $mapel->id,
         'tanggal' => '2026-10-20 00:00:00',
         'judul' => 'Tugas tanpa lampiran',
         'file' => null,
@@ -129,6 +170,16 @@ it('allows creating a task without an optional attachment', function () {
 
 it('validates required task fields, date, and attachment type', function () {
     $guru = createGuruForTest(['nama' => 'Guru Aktif']);
+    $mapel = mapelModel::query()->create([
+        'kode' => 'aktif',
+        'nama' => 'Mapel Aktif',
+        'jenis' => 'produktif',
+    ]);
+    guruMapelKelasModel::query()->create([
+        'id_guru' => $guru->id,
+        'id_mapel' => $mapel->id,
+        'id_kelas' => 1,
+    ]);
     $user = userModel::query()->create([
         'id_user' => (string) $guru->id,
         'username' => 'user-guru-aktif',
@@ -146,11 +197,12 @@ it('validates required task fields, date, and attachment type', function () {
             'file' => UploadedFile::fake()->create('script.exe', 10),
         ])
         ->assertRedirect(route('tugas.add'))
-        ->assertSessionHasErrors(['tanggal', 'judul', 'deskripsi', 'file']);
+        ->assertSessionHasErrors(['id_mapel', 'tanggal', 'judul', 'deskripsi', 'file']);
 
     $this->from(route('tugas.add'))
         ->post(route('tugas.save'), [
             'id_guru' => 999,
+            'id_mapel' => $mapel->id,
             'tanggal' => '2026-10-20',
             'judul' => 'Lampiran bukan PDF',
             'deskripsi' => 'Tipe lampiran tidak sesuai.',

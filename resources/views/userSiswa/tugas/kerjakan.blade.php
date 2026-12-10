@@ -195,7 +195,7 @@
                     <div class="field">
                         <label class="field-label" for="mata_pelajaran">Mata Pelajaran</label>
                         <input id="mata_pelajaran" class="input" type="text" name="mata_pelajaran"
-                            value="{{ $mataPelajaran }}" readonly>
+                            value="{{ $tugas->mapel?->nama ?? 'Mata pelajaran tidak tersedia' }}" readonly>
                     </div>
 
                     <div class="field">

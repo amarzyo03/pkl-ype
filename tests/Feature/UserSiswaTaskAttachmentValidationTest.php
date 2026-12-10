@@ -33,6 +33,18 @@ class UserSiswaTaskAttachmentValidationTest extends TestCase
             ->assertSee('class="task-file-check"', false);
     }
 
+    public function test_task_list_shows_the_subject_selected_for_the_task(): void
+    {
+        ['user' => $user] = $this->createSubmissionFixture();
+
+        $this->withSession(['auth_id' => $user->id, 'auth_role' => 'siswa'])
+            ->get(route('userSiswa.tugas'))
+            ->assertOk()
+            ->assertSee('Mata Pelajaran')
+            ->assertSee('Mapel Upload')
+            ->assertDontSee('Mapel Lain Guru');
+    }
+
     public function test_student_can_submit_supported_attachment_types(): void
     {
         Storage::fake('task_attachments');
@@ -96,6 +108,16 @@ class UserSiswaTaskAttachmentValidationTest extends TestCase
             'id_mapel' => $mapel->id,
             'id_kelas' => $kelas->id,
         ]);
+        $otherSubject = mapelModel::query()->create([
+            'kode' => 'UPLOAD-LAIN',
+            'nama' => 'Mapel Lain Guru',
+            'jenis' => 'produktif',
+        ]);
+        guruMapelKelasModel::query()->create([
+            'id_guru' => $guru->id,
+            'id_mapel' => $otherSubject->id,
+            'id_kelas' => $kelas->id,
+        ]);
         $siswa = siswaModel::query()->create([
             'nis' => 'UPLOAD-1',
             'nisn' => 'UPLOAD-1',
@@ -111,6 +133,7 @@ class UserSiswaTaskAttachmentValidationTest extends TestCase
         ]);
         $task = tugasModel::query()->create([
             'id_guru' => $guru->id,
+            'id_mapel' => $mapel->id,
             'tanggal' => '2026-12-08',
             'judul' => 'Tugas Upload',
             'deskripsi' => 'Kirim lampiran.',
