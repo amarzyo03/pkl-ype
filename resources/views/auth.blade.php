@@ -327,52 +327,90 @@
         </div>
     </dialog>
     @include('partials.toasts')
+
+    <!-- Script notice informasi akun -->
     <script>
-        const accountNotice = document.getElementById('authAccountNotice');
-        const closeAccountNotice = document.getElementById('closeAuthAccountNotice');
+        (function initAccountNotice() {
+            const accountNotice = document.getElementById('authAccountNotice');
+            const closeAccountNotice = document.getElementById('closeAuthAccountNotice');
 
-        closeAccountNotice.addEventListener('click', function() {
-            accountNotice.close();
-        });
-        accountNotice.showModal();
+            if (!accountNotice) {
+                return;
+            }
 
-        const passwordInput = document.getElementById('password');
-        const passwordToggle = document.getElementById('togglePassword');
-        const passwordVisibilitySlash = passwordToggle.querySelector('.password-visibility-slash');
-
-        passwordToggle.addEventListener('click', function() {
-            const isPasswordVisible = passwordInput.type === 'password';
-
-            passwordInput.type = isPasswordVisible ? 'text' : 'password';
-            passwordToggle.setAttribute('aria-label', isPasswordVisible ? 'Sembunyikan password' :
-                'Tampilkan password');
-            passwordToggle.setAttribute('aria-pressed', String(isPasswordVisible));
-            passwordVisibilitySlash.classList.toggle('is-hidden', isPasswordVisible);
-        });
-
-        const themeRadios = document.querySelectorAll('input[name="auth-theme"]');
-        const currentTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-
-        themeRadios.forEach((radio) => {
-            radio.checked = radio.value === currentTheme;
-            radio.addEventListener('change', () => {
-                if (!radio.checked) {
-                    return;
-                }
-
-                document.documentElement.setAttribute('data-theme', radio.value);
-
-                try {
-                    localStorage.setItem('dash26-theme', radio.value);
-                } catch (error) {
-                    console.error('Gagal menyimpan preferensi tema.', error);
-
-                    if (typeof window.showToast === 'function') {
-                        window.showToast('Preferensi tema tidak dapat disimpan di browser.', 'error');
+            if (closeAccountNotice) {
+                closeAccountNotice.addEventListener('click', function() {
+                    if (typeof accountNotice.close === 'function') {
+                        accountNotice.close();
                     }
+                });
+            }
+
+            if (typeof accountNotice.showModal === 'function' && !accountNotice.open) {
+                accountNotice.showModal();
+            }
+        })();
+    </script>
+
+    <!-- Script tombol tampilkan/sembunyikan password -->
+    <script>
+        (function initPasswordToggle() {
+            const passwordInput = document.getElementById('password');
+            const passwordToggle = document.getElementById('togglePassword');
+
+            if (!passwordInput || !passwordToggle) {
+                return;
+            }
+
+            const passwordVisibilitySlash = passwordToggle.querySelector('.password-visibility-slash');
+
+            passwordToggle.addEventListener('click', function() {
+                const isPasswordVisible = passwordInput.type === 'password';
+
+                passwordInput.type = isPasswordVisible ? 'text' : 'password';
+                passwordToggle.setAttribute('aria-label', isPasswordVisible ? 'Sembunyikan password' :
+                    'Tampilkan password');
+                passwordToggle.setAttribute('aria-pressed', String(isPasswordVisible));
+
+                if (passwordVisibilitySlash) {
+                    passwordVisibilitySlash.classList.toggle('is-hidden', isPasswordVisible);
                 }
             });
-        });
+        })();
+    </script>
+
+    <!-- Script pilihan tema -->
+    <script>
+        (function initAuthThemePicker() {
+            const themeRadios = document.querySelectorAll('input[name="auth-theme"]');
+
+            if (!themeRadios.length) {
+                return;
+            }
+
+            const currentTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+
+            themeRadios.forEach((radio) => {
+                radio.checked = radio.value === currentTheme;
+                radio.addEventListener('change', () => {
+                    if (!radio.checked) {
+                        return;
+                    }
+
+                    document.documentElement.setAttribute('data-theme', radio.value);
+
+                    try {
+                        localStorage.setItem('dash26-theme', radio.value);
+                    } catch (error) {
+                        console.error('Gagal menyimpan preferensi tema.', error);
+
+                        if (typeof window.showToast === 'function') {
+                            window.showToast('Preferensi tema tidak dapat disimpan di browser.', 'error');
+                        }
+                    }
+                });
+            });
+        })();
     </script>
 </body>
 
