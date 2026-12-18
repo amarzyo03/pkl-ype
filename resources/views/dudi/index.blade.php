@@ -7,6 +7,25 @@
         </div>
         <div class="hero-actions">
             <a href="{{ route('dudi.import') }}" class="btn btn--ghost">Import</a>
+            <details style="position:relative;">
+                <summary class="btn"
+                    style="background:#16a34a;border-color:#16a34a;color:#fff;cursor:pointer;list-style:none;">
+                    Export
+                </summary>
+                <div
+                    style="position:absolute;right:0;top:calc(100% + 8px);z-index:20;min-width:150px;padding:6px;border:1px solid var(--border);border-radius:10px;background:var(--bg-card);box-shadow:0 10px 24px rgba(15,23,42,.12);">
+                    <a href="{{ route('dudi.export.pdf', ['search' => request('search')]) }}"
+                        data-export-pdf
+                        style="display:block;padding:9px 12px;border-radius:7px;color:var(--t-base);text-decoration:none;">
+                        Download PDF
+                    </a>
+                    <a href="{{ route('dudi.export.excel', ['search' => request('search')]) }}"
+                        data-export-excel
+                        style="display:block;padding:9px 12px;border-radius:7px;color:var(--t-base);text-decoration:none;">
+                        Download Excel
+                    </a>
+                </div>
+            </details>
             <a href="{{ route('dudi.add') }}" class="btn btn--primary">Add DUDI</a>
         </div>
     </section>
@@ -65,6 +84,26 @@
         const tableBody = document.getElementById('dudi-table-body');
         const summaryContainer = document.getElementById('dudi-summary');
         const pagerContainer = document.getElementById('dudi-pager');
+        const exportLinks = [
+            document.querySelector('[data-export-pdf]'),
+            document.querySelector('[data-export-excel]')
+        ];
+
+        function updateExportLinks() {
+            const search = searchInput.value.trim();
+
+            exportLinks.forEach(link => {
+                const url = new URL(link.href, window.location.origin);
+
+                if (search) {
+                    url.searchParams.set('search', search);
+                } else {
+                    url.searchParams.delete('search');
+                }
+
+                link.href = url.toString();
+            });
+        }
 
         function buildQueryParams(page = 1) {
             const params = new URLSearchParams();
@@ -109,6 +148,7 @@
 
         let searchTimer;
         searchInput.addEventListener('input', function() {
+            updateExportLinks();
             clearTimeout(searchTimer);
             searchTimer = setTimeout(() => updateList(1), 300);
         });

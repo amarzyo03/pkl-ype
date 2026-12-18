@@ -52,6 +52,8 @@ Route::middleware(['adminMiddleware'])->group(function () {
     Route::delete('/dudi/delete/{id}', [dudiController::class, 'delete'])->name('dudi.delete');
     Route::get('/dudi/import', [dudiController::class, 'import'])->name('dudi.import');
     Route::post('/dudi/import', [dudiController::class, 'importStore'])->name('dudi.import.store');
+    Route::get('/dudi/export/excel', [dudiController::class, 'exportExcel'])->name('dudi.export.excel');
+    Route::get('/dudi/export/pdf', [dudiController::class, 'exportPdf'])->name('dudi.export.pdf');
 
     // ==== SISWA ===== ##
     Route::get('/siswa', [siswaController::class, 'index'])->name('siswa');

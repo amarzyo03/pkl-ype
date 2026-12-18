@@ -47,6 +47,8 @@ it('can create, update, and delete a dudi', function () {
         ->assertOk()
         ->assertSee('data-dudi-sidebar-link')
         ->assertSee("const masterLinks = ['/dudi', '/siswa', '/guru', '/kelas', '/jurusan', '/user']", false)
+        ->assertSee('Download PDF')
+        ->assertSee('Download Excel')
         ->assertSee('PT Contoh Teknologi')
         ->assertSee('Rekayasa Perangkat Lunak')
         ->assertSee('Budi Santoso');
@@ -142,6 +144,32 @@ it('imports dudi rows and updates matching names', function () {
         'telp' => '0215559999',
         'pic' => 'Siti',
     ]);
+});
+
+it('exports dudi data to excel and pdf', function () {
+    $jurusan = jurusanModel::create(['kode' => 'RPL', 'nama' => 'Rekayasa Perangkat Lunak']);
+    $guru = createGuruForTest([
+        'nama' => 'Budi Santoso',
+        'username' => 'budi',
+        'password' => bcrypt('password'),
+    ]);
+
+    dudiModel::create([
+        'nama' => 'PT Contoh Teknologi',
+        'alamat' => 'Jl. Merdeka No. 10',
+        'telp' => '0215551234',
+        'pic' => 'Budi',
+        'id_jurusan' => $jurusan->id,
+        'id_guru' => $guru->id,
+    ]);
+
+    $this->get(route('dudi.export.excel'))
+        ->assertOk()
+        ->assertDownload('data-dudi.xlsx');
+
+    $this->get(route('dudi.export.pdf'))
+        ->assertOk()
+        ->assertDownload('data-dudi.pdf');
 });
 
 it('rejects imports that reference a missing jurusan', function () {

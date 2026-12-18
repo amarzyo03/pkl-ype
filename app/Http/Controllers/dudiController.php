@@ -2,37 +2,24 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\DudiExport;
 use App\Imports\DudiImport;
 use App\Models\dudiModel;
 use App\Models\guruModel;
 use App\Models\jurusanModel;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Validation\Rule;
 use Maatwebsite\Excel\Facades\Excel;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 class dudiController extends Controller
 {
     public function index(Request $request)
     {
-        $query = dudiModel::with(['jurusan', 'guru']);
-        $search = trim((string) $request->input('search', ''));
-
-        if ($search !== '') {
-            $query->where(function ($query) use ($search) {
-                $query->where('nama', 'like', "%{$search}%")
-                    ->orWhere('alamat', 'like', "%{$search}%")
-                    ->orWhere('telp', 'like', "%{$search}%")
-                    ->orWhere('pic', 'like', "%{$search}%")
-                    ->orWhere('id', 'like', "%{$search}%")
-                    ->orWhereHas('jurusan', function ($jurusanQuery) use ($search) {
-                        $jurusanQuery->where('kode', 'like', "%{$search}%")
-                            ->orWhere('nama', 'like', "%{$search}%");
-                    })
-                    ->orWhereHas('guru', function ($guruQuery) use ($search) {
-                        $guruQuery->where('nama', 'like', "%{$search}%");
-                    });
-            });
-        }
+        $query = $this->filteredQuery($request);
 
         $perPage = (int) $request->input('perPage', 15);
         if (! in_array($perPage, [15, 25, 50, 100], true)) {
@@ -53,6 +40,22 @@ class dudiController extends Controller
         }
 
         return view('dudi.index', compact('dudis'));
+    }
+
+    public function exportExcel(Request $request): BinaryFileResponse
+    {
+        $dudis = $this->filteredQuery($request)->orderBy('id')->get();
+
+        return Excel::download(new DudiExport($dudis), 'data-dudi.xlsx');
+    }
+
+    public function exportPdf(Request $request): Response
+    {
+        $dudis = $this->filteredQuery($request)->orderBy('id')->get();
+
+        return Pdf::loadView('dudi.pdf', compact('dudis'))
+            ->setPaper('a4', 'landscape')
+            ->download('data-dudi.pdf');
     }
 
     public function add()
@@ -130,5 +133,30 @@ class dudiController extends Controller
                 Rule::exists('tb_guru', 'id')->whereNull('deleted_at'),
             ],
         ];
+    }
+
+    private function filteredQuery(Request $request): Builder
+    {
+        $query = dudiModel::with(['jurusan', 'guru']);
+        $search = trim((string) $request->input('search', ''));
+
+        if ($search !== '') {
+            $query->where(function (Builder $query) use ($search) {
+                $query->where('nama', 'like', "%{$search}%")
+                    ->orWhere('alamat', 'like', "%{$search}%")
+                    ->orWhere('telp', 'like', "%{$search}%")
+                    ->orWhere('pic', 'like', "%{$search}%")
+                    ->orWhere('id', 'like', "%{$search}%")
+                    ->orWhereHas('jurusan', function (Builder $jurusanQuery) use ($search) {
+                        $jurusanQuery->where('kode', 'like', "%{$search}%")
+                            ->orWhere('nama', 'like', "%{$search}%");
+                    })
+                    ->orWhereHas('guru', function (Builder $guruQuery) use ($search) {
+                        $guruQuery->where('nama', 'like', "%{$search}%");
+                    });
+            });
+        }
+
+        return $query;
     }
 }
